@@ -95,6 +95,145 @@ const StatCard = ({ icon: Icon, label, value, color = "blue" }) => {
     );
 };
 
+// --- Modern Code Editor Component ---
+
+const ModernCodeEditor = ({ value, onChange, placeholder, language = 'javascript', className = "" }) => {
+    const preRef = useRef(null);
+    const textareaRef = useRef(null);
+
+    const handleScroll = (e) => {
+        if (preRef.current) {
+            preRef.current.scrollTop = e.target.scrollTop;
+            preRef.current.scrollLeft = e.target.scrollLeft;
+        }
+    };
+
+    const handleKeyDown = (e) => {
+        if (e.key === 'Tab') {
+            e.preventDefault();
+            const start = e.target.selectionStart;
+            const end = e.target.selectionEnd;
+            const newValue = value.substring(0, start) + "    " + value.substring(end);
+            onChange({ target: { value: newValue } });
+
+            // Set cursor position after update
+            setTimeout(() => {
+                e.target.selectionStart = e.target.selectionEnd = start + 4;
+            }, 0);
+        }
+    };
+
+    const highlightCode = (code) => {
+        if (!code) return '';
+
+        const tokens = [
+            { name: 'comment', regex: /\/\/.*/ },
+            { name: 'string', regex: /(["'])(?:(?=(\\?))\2.)*?\1/ },
+            { name: 'keyword', regex: /\b(const|let|var|function|return|if|else|for|while|try|catch|new|throw|async|await|query|mutation|subscription|fragment|on)\b/ },
+            { name: 'property', regex: /\b(pm|response|jsonData|test|expect)\b/ },
+            { name: 'method', regex: /\b(\w+)(?=\s*\()/ },
+            { name: 'number', regex: /\b\d+\b/ },
+            { name: 'operator', regex: /[{}()\[\]]/ }
+        ];
+
+        const combinedRegex = new RegExp(
+            tokens.map(t => `(${t.regex.source})`).join('|'),
+            'g'
+        );
+
+        let lastIndex = 0;
+        let result = '';
+        let match;
+
+        const escape = (str) => str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+        while ((match = combinedRegex.exec(code)) !== null) {
+            result += escape(code.substring(lastIndex, match.index));
+
+            let matchedToken = null;
+            let matchedText = '';
+            for (let i = 0; i < tokens.length; i++) {
+                if (match[i + 1] !== undefined) {
+                    matchedToken = tokens[i];
+                    matchedText = match[i + 1];
+                    break;
+                }
+            }
+
+            if (matchedToken) {
+                const escapedText = escape(matchedText);
+                switch (matchedToken.name) {
+                    case 'comment':
+                        result += `<span class="text-zinc-600 italic">${escapedText}</span>`;
+                        break;
+                    case 'string':
+                        result += `<span class="text-amber-200/80">${escapedText}</span>`;
+                        break;
+                    case 'keyword':
+                        result += `<span class="text-purple-400">${escapedText}</span>`;
+                        break;
+                    case 'property':
+                        result += `<span class="text-emerald-400 font-bold">${escapedText}</span>`;
+                        break;
+                    case 'method':
+                        if (['if', 'for', 'while', 'catch', 'function'].includes(matchedText)) {
+                            result += `<span class="text-purple-400">${escapedText}</span>`;
+                        } else {
+                            result += `<span class="text-blue-400 font-medium">${escapedText}</span>`;
+                        }
+                        break;
+                    case 'number':
+                        result += `<span class="text-orange-400">${escapedText}</span>`;
+                        break;
+                    case 'operator':
+                        result += `<span class="text-zinc-500">${escapedText}</span>`;
+                        break;
+                    default:
+                        result += escapedText;
+                }
+            } else {
+                result += escape(match[0]);
+            }
+            lastIndex = combinedRegex.lastIndex;
+        }
+        result += escape(code.substring(lastIndex));
+        return result;
+    };
+
+    const lines = value.split('\n');
+
+    return (
+        <div className={`relative flex font-mono text-xs overflow-hidden h-full group ${className}`}>
+            {/* Line Numbers */}
+            <div className="flex-none w-10 bg-black/20 text-zinc-700 text-right pr-2 py-4 select-none border-r border-white/5 pt-6">
+                {lines.map((_, i) => (
+                    <div key={i} className="leading-relaxed h-[1.625rem]">{i + 1}</div>
+                ))}
+            </div>
+
+            {/* Editor Area */}
+            <div className="relative flex-1 overflow-hidden bg-transparent">
+                <textarea
+                    ref={textareaRef}
+                    value={value}
+                    onChange={onChange}
+                    onScroll={handleScroll}
+                    onKeyDown={handleKeyDown}
+                    spellCheck="false"
+                    className="absolute inset-0 w-full h-full p-6 text-transparent bg-transparent caret-white outline-none resize-none z-10 whitespace-pre scrollbar-hide leading-relaxed"
+                    placeholder={placeholder}
+                />
+                <pre
+                    ref={preRef}
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full p-6 m-0 pointer-events-none whitespace-pre overflow-hidden leading-relaxed text-zinc-300"
+                    dangerouslySetInnerHTML={{ __html: highlightCode(value) + "\n" }}
+                />
+            </div>
+        </div>
+    );
+};
+
 // --- Shared Components ---
 
 const Button = ({ children, className = '', variant = 'primary', ...props }) => {
@@ -3161,6 +3300,16 @@ const GraphQLRunnerPage = () => {
     const [responseJson, setResponseJson] = useState(null);
     const [isExecuting, setIsExecuting] = useState(false);
 
+    // Testing Engine State
+    const [testCode, setTestCode] = useState(`pm.test("Status is 200", function () {
+    const jsonData = pm.response.json();
+    pm.expect(jsonData).to.have.property('data');
+});
+`);
+    const [testResults, setTestResults] = useState([]);
+    const [activeEditorTab, setActiveEditorTab] = useState('variables');
+    const [activeResultTab, setActiveResultTab] = useState('response');
+
     // Resizable Splitter State
     const [editorHeight, setEditorHeight] = useState(400);
     const [isResizing, setIsResizing] = useState(false);
@@ -3215,6 +3364,7 @@ const GraphQLRunnerPage = () => {
                               variables
                               typeQuery
                               orderId
+                              tests
                             }
                           }
                         }
@@ -3246,7 +3396,8 @@ const GraphQLRunnerPage = () => {
                         code: item.query,
                         vars: varsFormatted,
                         typeQuery: item.typeQuery,
-                        orderId: item.orderId
+                        orderId: item.orderId,
+                        tests: item.tests
                     });
                 });
 
@@ -3327,6 +3478,110 @@ const GraphQLRunnerPage = () => {
         setQueryCode(formatGraphQL(q.code));
         setVariablesCode(q.vars);
         setResponseJson(null);
+        setTestResults([]);
+
+        // Load tests from DB or use default example
+        if (q.tests && q.tests.trim() !== "") {
+            setTestCode(q.tests);
+        } else {
+            setTestCode(`pm.test("Status is 200", function () {
+    const jsonData = pm.response.json();
+    pm.expect(jsonData).to.have.property('data');
+});
+`);
+        }
+    };
+
+    const runTestingEngine = (resp, code, silent = false) => {
+        const results = [];
+        const test = (name, callback) => {
+            try {
+                callback();
+                results.push({ name, status: 'pass' });
+            } catch (err) {
+                results.push({ name, status: 'fail', message: err.message });
+            }
+        };
+
+        // pm.expect implementation (minimal but functional)
+        const expect = (val) => {
+            const handlers = {
+                to: {
+                    be: {
+                        equal: (expected) => {
+                            if (val !== expected) throw new Error(`Expected ${expected} but got ${val}`);
+                        },
+                        a: (type) => {
+                            if (typeof val !== type) throw new Error(`Expected type ${type} but got ${typeof val}`);
+                        },
+                        an: (type) => {
+                            if (typeof val !== type) throw new Error(`Expected type ${type} but got ${typeof val}`);
+                        }
+                    },
+                    equal: (expected) => {
+                        if (val !== expected) throw new Error(`Expected ${expected} but got ${val}`);
+                    },
+                    eql: (expected) => {
+                        // Deep equal check via JSON stringify
+                        if (JSON.stringify(val) !== JSON.stringify(expected)) {
+                            throw new Error(`Expected ${JSON.stringify(expected)} but got ${JSON.stringify(val)}`);
+                        }
+                    },
+                    have: {
+                        property: (prop) => {
+                            if (val === null || val === undefined || !Object.prototype.hasOwnProperty.call(val, prop)) {
+                                throw new Error(`Expected to have property "${prop}"`);
+                            }
+                        }
+                    },
+                    include: (item) => {
+                        if (Array.isArray(val)) {
+                            if (!val.includes(item)) throw new Error(`Expected array to include ${item}`);
+                        } else if (typeof val === 'string') {
+                            if (!val.includes(item)) throw new Error(`Expected string to include "${item}"`);
+                        } else if (typeof val === 'object' && val !== null) {
+                            if (!(item in val)) throw new Error(`Expected object to have key "${item}"`);
+                        }
+                    }
+                }
+            };
+            return handlers;
+        };
+
+        const pm = {
+            test,
+            expect,
+            response: {
+                json: () => resp,
+                status: 200 // Mock status
+            },
+            jsonData: resp
+        };
+
+        try {
+            // Execution context
+            const context = {
+                response: resp,
+                jsonData: resp,
+                test,
+                expect,
+                pm,
+                console
+            };
+
+            const execute = new Function(...Object.keys(context), code);
+            execute(...Object.values(context));
+
+            if (!silent) setTestResults(results);
+            return results;
+        } catch (error) {
+            const errorResult = [{ name: "Script Error", status: 'error', message: error.message }];
+            if (!silent) {
+                setTestResults(errorResult);
+                setActiveResultTab('test_results');
+            }
+            return errorResult;
+        }
     };
 
     const handleRun = async () => {
@@ -3357,10 +3612,17 @@ const GraphQLRunnerPage = () => {
 
             const data = await res.json();
             setResponseJson(data);
+
+            // Execute Tests
+            if (testCode.trim()) {
+                runTestingEngine(data, testCode);
+                setActiveResultTab('test_results');
+            }
         } catch (error) {
             setResponseJson({
                 errors: [{ message: error.message }]
             });
+            setTestResults([{ name: "Execution Error", status: 'error', message: error.message }]);
         } finally {
             setIsExecuting(false);
         }
@@ -3393,6 +3655,7 @@ const GraphQLRunnerPage = () => {
                             nameFolder
                             nameQuery
                             orderId
+                            tests
                           }
                         }
                     `,
@@ -3403,7 +3666,8 @@ const GraphQLRunnerPage = () => {
                             orderId: parseInt(saveForm.orderId) || 1,
                             query: queryCode,
                             variables: variables,
-                            typeQuery: saveForm.typeQuery
+                            typeQuery: saveForm.typeQuery,
+                            tests: testCode
                         }
                     }
                 })
@@ -3462,7 +3726,13 @@ const GraphQLRunnerPage = () => {
         // Prepare initial results state
         const initialResults = Array.from(selectedItems).map(id => {
             const q = allQueries.find(item => item.id === id);
-            return { id, name: q?.name || id, status: 'pending', time: 0 };
+            return {
+                id,
+                name: q?.name || id,
+                status: 'pending',
+                time: 0,
+                testStats: { passed: 0, total: 0 }
+            };
         });
         setBatchResults(initialResults);
 
@@ -3480,6 +3750,7 @@ const GraphQLRunnerPage = () => {
 
             const startTime = performance.now();
             let status = 'error';
+            let testStats = { passed: 0, total: 0 };
 
             try {
                 let variables = {};
@@ -3503,6 +3774,15 @@ const GraphQLRunnerPage = () => {
                     status = 'error';
                 } else {
                     status = 'success';
+                    // Run tests in batch if test code exists for this specific query
+                    const queryTests = qData.tests || "";
+                    if (queryTests.trim()) {
+                        const results = runTestingEngine(data, queryTests, true);
+                        testStats = {
+                            passed: results.filter(r => r.status === 'pass').length,
+                            total: results.length
+                        };
+                    }
                 }
             } catch (error) {
                 console.error("Batch run error:", error);
@@ -3513,7 +3793,7 @@ const GraphQLRunnerPage = () => {
             const duration = Math.round(endTime - startTime);
 
             setBatchResults(prev => prev.map((res, idx) =>
-                idx === i ? { ...res, status, time: duration } : res
+                idx === i ? { ...res, status, time: duration, testStats } : res
             ));
         }
         setIsBatchRunning(false);
@@ -3640,11 +3920,11 @@ const GraphQLRunnerPage = () => {
                                     </button>
                                 </div>
                             </div>
-                            <textarea
-                                className="flex-1 bg-transparent p-6 text-sm font-mono text-zinc-300 outline-none resize-none"
+                            <ModernCodeEditor
                                 value={queryCode}
                                 onChange={(e) => setQueryCode(e.target.value)}
                                 placeholder="# Write your query here..."
+                                language="graphql"
                             />
                         </div>
 
@@ -3657,39 +3937,136 @@ const GraphQLRunnerPage = () => {
                         </div>
 
                         <div className="flex-1 flex flex-col overflow-hidden">
-                            <div className="p-2 border-b border-white/5 bg-white/5 shrink-0 flex items-center justify-between">
-                                <span className="text-[10px] uppercase font-black tracking-widest text-zinc-500 ml-2">Variables</span>
+                            <div className="p-2 border-b border-white/5 bg-white/5 shrink-0 flex items-center gap-4">
                                 <button
-                                    onClick={() => setVariablesCode('{\n  \n}')}
-                                    className="p-1.5 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-rose-400 transition-colors mr-1"
-                                    title="Clear Variables"
+                                    onClick={() => setActiveEditorTab('variables')}
+                                    className={`text-[10px] uppercase font-black tracking-widest ml-2 transition-colors ${activeEditorTab === 'variables' ? 'text-zinc-200' : 'text-zinc-600 hover:text-zinc-400'}`}
                                 >
-                                    <Trash2 size={14} />
+                                    Variables
                                 </button>
+                                <button
+                                    onClick={() => setActiveEditorTab('tests')}
+                                    className={`text-[10px] uppercase font-black tracking-widest transition-colors ${activeEditorTab === 'tests' ? 'text-zinc-200' : 'text-zinc-600 hover:text-zinc-400'}`}
+                                >
+                                    Tests
+                                </button>
+                                <div className="flex-1" />
+                                {activeEditorTab === 'variables' ? (
+                                    <button
+                                        onClick={() => setVariablesCode('{ }')}
+                                        className="p-1.5 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-rose-400 transition-colors mr-1"
+                                        title="Clear Variables"
+                                    >
+                                        <Trash2 size={14} />
+                                    </button>
+                                ) : (
+                                    <button
+                                        onClick={() => setTestCode('')}
+                                        className="p-1.5 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-rose-400 transition-colors mr-1"
+                                        title="Clear Tests"
+                                    >
+                                        <Trash2 size={14} />
+                                    </button>
+                                )}
                             </div>
-                            <textarea
-                                className="flex-1 bg-transparent p-4 text-xs font-mono text-blue-400 outline-none resize-none"
-                                value={variablesCode}
-                                onChange={(e) => setVariablesCode(e.target.value)}
-                                placeholder='{ "id": 1 }'
-                            />
+                            {activeEditorTab === 'variables' ? (
+                                <ModernCodeEditor
+                                    value={variablesCode}
+                                    onChange={(e) => setVariablesCode(e.target.value)}
+                                    placeholder='{ "id": 1 }'
+                                    language="javascript"
+                                />
+                            ) : (
+                                <ModernCodeEditor
+                                    value={testCode}
+                                    onChange={(e) => setTestCode(e.target.value)}
+                                    language="javascript"
+                                    placeholder='// Write tests here...
+test("Status is 200", () => {
+  if(response.status !== 200) throw new Error("Expected 200");
+});'
+                                />
+                            )}
                         </div>
                     </div>
 
                     {/* Response Column */}
                     <div className="glass-darker border border-white/5 rounded-2xl flex flex-col overflow-hidden">
-                        <div className="p-3 border-b border-white/5 bg-emerald-500/5">
-                            <span className="text-[10px] uppercase font-black tracking-widest text-emerald-500">Response</span>
+                        <div className="p-3 border-b border-white/5 bg-emerald-500/5 flex items-center gap-4">
+                            <button
+                                onClick={() => setActiveResultTab('response')}
+                                className={`text-[10px] uppercase font-black tracking-widest transition-colors ${activeResultTab === 'response' ? 'text-emerald-500' : 'text-zinc-600 hover:text-zinc-400'}`}
+                            >
+                                Response
+                            </button>
+                            <button
+                                onClick={() => setActiveResultTab('results')}
+                                className={`text-[10px] uppercase font-black tracking-widest transition-colors flex items-center gap-1.5 ${activeResultTab === 'results' ? 'text-emerald-500' : 'text-zinc-600 hover:text-zinc-400'}`}
+                            >
+                                Test Results
+                                {testResults.length > 0 && (
+                                    <span className={`px-1.5 py-0.5 rounded-full text-[9px] ${testResults.every(r => r.status === 'pass') ? 'bg-emerald-500/20 text-emerald-500' : 'bg-rose-500/20 text-rose-500'
+                                        }`}>
+                                        ({testResults.filter(r => r.status === 'pass').length}/{testResults.length})
+                                    </span>
+                                )}
+                            </button>
                         </div>
-                        <div className="flex-1 overflow-auto p-6 bg-[#0c0c0e]">
-                            {responseJson ? (
-                                <pre className="text-xs font-mono text-zinc-300 whitespace-pre-wrap leading-relaxed animate-in fade-in duration-300">
-                                    {JSON.stringify(responseJson, null, 2)}
-                                </pre>
+                        <div className="flex-1 overflow-auto bg-[#0c0c0e]">
+                            {activeResultTab === 'response' ? (
+                                <div className="p-6">
+                                    {responseJson ? (
+                                        <pre className="text-xs font-mono text-zinc-300 whitespace-pre-wrap leading-relaxed animate-in fade-in duration-300">
+                                            {JSON.stringify(responseJson, null, 2)}
+                                        </pre>
+                                    ) : (
+                                        <div className="h-full flex flex-col items-center justify-center text-zinc-600 italic gap-3 opacity-50">
+                                            <Database size={40} className="stroke-1" />
+                                            <span className="text-xs tracking-wider font-light">Execute a query to see results</span>
+                                        </div>
+                                    )}
+                                </div>
                             ) : (
-                                <div className="h-full flex flex-col items-center justify-center text-zinc-600 italic gap-3 opacity-50">
-                                    <Database size={40} className="stroke-1" />
-                                    <span className="text-xs tracking-wider font-light">Execute a query to see results</span>
+                                <div className="p-4 space-y-2">
+                                    {testResults.length === 0 ? (
+                                        <div className="flex flex-col items-center justify-center py-20 text-zinc-600 italic gap-3 opacity-50">
+                                            <Activity size={32} className="stroke-1" />
+                                            <span className="text-[10px]">No tests executed</span>
+                                        </div>
+                                    ) : (
+                                        testResults.map((res, idx) => (
+                                            <div key={idx} className={`p-3 rounded-lg border flex items-start gap-3 animate-in slide-in-from-right-2 duration-300 delay-${idx * 50} ${res.status === 'pass' ? 'bg-emerald-500/5 border-emerald-500/10' : 'bg-rose-500/5 border-rose-500/10'
+                                                }`}>
+                                                {res.status === 'pass' ? (
+                                                    <div className="bg-emerald-500/20 p-1 rounded-md shrink-0">
+                                                        <Check size={14} className="text-emerald-500" />
+                                                    </div>
+                                                ) : res.status === 'error' ? (
+                                                    <div className="bg-amber-500/20 p-1 rounded-md shrink-0">
+                                                        <AlertOctagon size={14} className="text-amber-500" />
+                                                    </div>
+                                                ) : (
+                                                    <div className="bg-rose-500/20 p-1 rounded-md shrink-0">
+                                                        <X size={14} className="text-rose-500" />
+                                                    </div>
+                                                )}
+                                                <div className="min-w-0 flex-1">
+                                                    <div className={`text-xs font-bold leading-none ${res.status === 'pass' ? 'text-emerald-400' : res.status === 'error' ? 'text-amber-400' : 'text-rose-400'
+                                                        }`}>
+                                                        {res.name}
+                                                    </div>
+                                                    {res.message && (
+                                                        <div className="text-[10px] text-zinc-500 mt-1 font-mono break-words leading-tight">
+                                                            {res.message}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                {res.status === 'error' && (
+                                                    <Badge variant="error" className="text-[8px] uppercase tracking-tighter py-0 px-1 font-black">Syntax Error</Badge>
+                                                )}
+                                            </div>
+                                        ))
+                                    )}
                                 </div>
                             )}
                         </div>
@@ -3780,6 +4157,7 @@ const GraphQLRunnerPage = () => {
                                     <tr>
                                         <th className="p-4">Query Name</th>
                                         <th className="p-4">Status</th>
+                                        <th className="p-4">Tests Result</th>
                                         <th className="p-4">Duration</th>
                                         <th className="p-4 w-10"></th>
                                     </tr>
@@ -3787,7 +4165,7 @@ const GraphQLRunnerPage = () => {
                                 <tbody className="divide-y divide-white/5">
                                     {batchResults.length === 0 ? (
                                         <tr>
-                                            <td colSpan={4} className="p-12 text-center text-zinc-700 italic">No execution data available</td>
+                                            <td colSpan={5} className="p-12 text-center text-zinc-700 italic">No execution data available</td>
                                         </tr>
                                     ) : (
                                         batchResults.map((res) => (
@@ -3808,6 +4186,17 @@ const GraphQLRunnerPage = () => {
                                                         <div className="flex items-center gap-2 text-rose-500 font-bold bg-rose-500/10 w-fit px-2 py-0.5 rounded-full border border-rose-500/20">
                                                             <X size={12} strokeWidth={3} />
                                                             <span>ERROR</span>
+                                                        </div>
+                                                    )}
+                                                </td>
+                                                <td className="p-4">
+                                                    {res.testStats && (
+                                                        <div className={`flex items-center gap-2 font-bold bg-white/5 w-fit px-3 py-1 rounded-full border ${res.testStats.total === 0 || res.testStats.passed === res.testStats.total
+                                                            ? 'text-emerald-500 border-emerald-500/20'
+                                                            : 'text-rose-500 border-rose-500/20'
+                                                            }`}>
+                                                            <Activity size={12} />
+                                                            <span>{res.testStats.passed}/{res.testStats.total}</span>
                                                         </div>
                                                     )}
                                                 </td>
