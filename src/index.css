@@ -28,11 +28,11 @@
 
 @layer utilities {
     .glass {
-        @apply bg-card/60 backdrop-blur-md border border-white/10;
+        @apply bg-zinc-900 border border-zinc-800;
     }
 
     .glass-darker {
-        @apply bg-black/40 backdrop-blur-xl border border-white/5;
+        @apply bg-zinc-900 border border-zinc-800;
     }
 
     .scrollbar-hide::-webkit-scrollbar {
@@ -41,5 +41,5 @@
 }
 
 body {
-    @apply bg-[#0a0a0c];
+    @apply bg-zinc-950 text-zinc-100;
 }

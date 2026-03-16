@@ -47,7 +47,8 @@ import {
     Play as PlayIcon,
     Check,
     X,
-    Loader2
+    Loader2,
+    AlertOctagon
 } from 'lucide-react';
 
 const Code = ({ size = 16, className = "" }) => (
@@ -76,7 +77,7 @@ const AvailabilityDisplay = ({ schedule }) => {
 
 const StatCard = ({ icon: Icon, label, value, color = "blue" }) => {
     const colors = {
-        blue: "text-blue-500 bg-blue-500/10 border-blue-500/20",
+        blue: "text-indigo-400 bg-blue-500/10 border-indigo-500/50",
         emerald: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20",
         purple: "text-purple-500 bg-purple-500/10 border-purple-500/20",
         amber: "text-amber-500 bg-amber-500/10 border-amber-500/20"
@@ -89,7 +90,7 @@ const StatCard = ({ icon: Icon, label, value, color = "blue" }) => {
             </div>
             <div>
                 <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">{label}</p>
-                <p className="text-2xl font-bold text-white">{value}</p>
+                <p className="text-2xl font-bold text-zinc-100">{value}</p>
             </div>
         </Card>
     );
@@ -179,7 +180,7 @@ const ModernCodeEditor = ({ value, onChange, placeholder, language = 'javascript
                         if (['if', 'for', 'while', 'catch', 'function'].includes(matchedText)) {
                             result += `<span class="text-purple-400">${escapedText}</span>`;
                         } else {
-                            result += `<span class="text-blue-400 font-medium">${escapedText}</span>`;
+                            result += `<span class="text-indigo-400 font-medium">${escapedText}</span>`;
                         }
                         break;
                     case 'number':
@@ -205,7 +206,7 @@ const ModernCodeEditor = ({ value, onChange, placeholder, language = 'javascript
     return (
         <div className={`relative flex font-mono text-xs overflow-hidden h-full group ${className}`}>
             {/* Line Numbers */}
-            <div className="flex-none w-10 bg-black/20 text-zinc-700 text-right pr-2 py-4 select-none border-r border-white/5 pt-6">
+            <div className="flex-none w-10 bg-zinc-950 text-zinc-700 text-right pr-2 py-4 select-none border-r border-zinc-800 pt-6">
                 {lines.map((_, i) => (
                     <div key={i} className="leading-relaxed h-[1.625rem]">{i + 1}</div>
                 ))}
@@ -238,10 +239,10 @@ const ModernCodeEditor = ({ value, onChange, placeholder, language = 'javascript
 
 const Button = ({ children, className = '', variant = 'primary', ...props }) => {
     const variants = {
-        primary: 'bg-blue-600 hover:bg-blue-700 text-white',
-        secondary: 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200',
-        ghost: 'hover:bg-zinc-800 text-zinc-400 hover:text-white',
-        outline: 'border border-zinc-700 hover:bg-zinc-800 text-zinc-200'
+        primary: 'bg-indigo-500 hover:bg-blue-700 text-zinc-100',
+        secondary: 'bg-zinc-800 hover:bg-zinc-800 text-zinc-200',
+        ghost: 'hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100',
+        outline: 'border border-zinc-800 hover:bg-zinc-800 text-zinc-200'
     };
     return (
         <button
@@ -311,7 +312,7 @@ const VisualStarRating = ({ value, onChange, size = 16, interactive = false }) =
 const HomePage = () => (
     <div className="flex flex-col items-center justify-center min-h-[80vh] text-center p-8 space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
         <div className="space-y-6 max-w-2xl">
-            <div className="inline-flex items-center px-3 py-1 rounded-full border border-blue-500/20 bg-blue-500/10 text-blue-400 text-sm font-medium mb-4">
+            <div className="inline-flex items-center px-3 py-1 rounded-full border border-indigo-500/50 bg-blue-500/10 text-indigo-400 text-sm font-medium mb-4">
                 <Activity size={14} className="mr-2" /> All-in-one QA Ecosystem
             </div>
             <h1 className="text-6xl font-bold tracking-tight bg-gradient-to-r from-white via-white to-zinc-500 bg-clip-text text-transparent">
@@ -336,12 +337,12 @@ const HomePage = () => (
             <div className="absolute inset-0 flex items-center justify-center">
                 <div className="grid grid-cols-3 gap-8 w-full px-12 opacity-50">
                     {[1, 2, 3, 4, 5, 6].map(i => (
-                        <div key={i} className="h-32 rounded-lg bg-white/5 animate-pulse" style={{ animationDelay: `${i * 150}ms` }} />
+                        <div key={i} className="h-32 rounded-lg bg-zinc-800 animate-pulse" style={{ animationDelay: `${i * 150}ms` }} />
                     ))}
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="p-12 rounded-full bg-blue-600/20 blur-3xl" />
-                    <Code2 size={120} className="text-blue-500/40 relative z-10 group-hover:scale-110 transition-transform duration-500" />
+                    <div className="p-12 rounded-full bg-indigo-500/20 blur-3xl" />
+                    <Code2 size={120} className="text-indigo-400/40 relative z-10 group-hover:scale-110 transition-transform duration-500" />
                 </div>
             </div>
             <div className="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-background to-transparent" />
@@ -619,7 +620,7 @@ const StripePage = () => {
         if (isLoading && data.length === 0) {
             return (
                 <div className="h-64 flex items-center justify-center">
-                    <Activity className="animate-spin text-blue-500" size={32} />
+                    <Activity className="animate-spin text-indigo-400" size={32} />
                 </div>
             );
         }
@@ -641,7 +642,7 @@ const StripePage = () => {
             <div className="glass rounded-xl overflow-hidden flex-1 flex flex-col min-h-0">
                 <div className="overflow-auto flex-1">
                     <table className="w-full text-sm">
-                        <thead className="sticky top-0 bg-zinc-900/95 backdrop-blur-md z-10 border-b border-white/10 uppercase font-bold text-zinc-500 tracking-widest text-xs">
+                        <thead className="sticky top-0 bg-zinc-900 backdrop-blur-md z-10 border-b border-zinc-800 uppercase font-bold text-zinc-500 tracking-widest text-xs">
                             <tr className="text-left">
                                 {columns.map(col => (
                                     <th key={col} className="px-6 py-4">{col}</th>
@@ -650,7 +651,7 @@ const StripePage = () => {
                         </thead>
                         <tbody className="divide-y divide-white/5 font-mono text-sm text-zinc-400">
                             {data.map((item, idx) => (
-                                <tr key={item.id + idx} className="border-b border-zinc-800/50 hover:bg-white/5 transition-colors">
+                                <tr key={item.id + idx} className="border-b border-zinc-800/50 hover:bg-zinc-800 transition-colors">
                                     {activeTab === 'customers' && (
                                         <>
                                             <td className="px-6 py-4 font-mono text-xs text-zinc-500">{item.id}</td>
@@ -692,7 +693,7 @@ const StripePage = () => {
                                             <td className="px-6 py-4 text-zinc-500">{new Date(item.createdAt).toLocaleDateString()}</td>
                                             <td className="px-6 py-4 text-zinc-400">
                                                 {item.recurring ? (
-                                                    <span className="text-xs uppercase font-bold text-blue-400/80">
+                                                    <span className="text-xs uppercase font-bold text-indigo-400/80">
                                                         {item.recurring.intervalCount > 1 ? `${item.recurring.intervalCount} ${item.recurring.interval}s` : `Every ${item.recurring.interval}`}
                                                     </span>
                                                 ) : (
@@ -720,7 +721,7 @@ const StripePage = () => {
                                                         href={item.hostedInvoiceUrl}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="text-blue-400 hover:text-blue-300 flex items-center gap-1 group/link"
+                                                        className="text-indigo-400 hover:text-blue-300 flex items-center gap-1 group/link"
                                                     >
                                                         <Link2 size={12} className="group-hover/link:translate-x-0.5 transition-transform" />
                                                         <span>Link</span>
@@ -760,14 +761,14 @@ const StripePage = () => {
                 </div>
 
                 {/* Pagination Controls */}
-                <div className="p-4 border-t border-zinc-800 bg-white/5 flex items-center justify-between">
+                <div className="p-4 border-t border-zinc-800 bg-zinc-800 flex items-center justify-between">
                     <div className="flex items-center gap-6">
                         <div className="flex items-center gap-2">
                             <span className="text-xs text-zinc-500">Rows:</span>
                             <select
                                 value={pageSize}
                                 onChange={(e) => setPageSize(Number(e.target.value))}
-                                className="bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-300 outline-none focus:border-blue-500/50 transition-colors"
+                                className="bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-300 outline-none focus:border-indigo-500/50 transition-colors"
                             >
                                 <option value={5}>5</option>
                                 <option value={10}>10</option>
@@ -799,17 +800,17 @@ const StripePage = () => {
         <div className="flex flex-col h-[calc(100vh-2rem)] gap-6 animate-in fade-in duration-500">
             <div className="space-y-6">
                 <div className="space-y-1">
-                    <h2 className="text-3xl font-bold tracking-tight text-white">Stripe Integration</h2>
+                    <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Stripe Integration</h2>
                     <p className="text-zinc-500 text-sm">Manage customers and payment intents through the unified API.</p>
                 </div>
 
                 <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 bg-zinc-900/50 p-1 rounded-xl border border-zinc-800 w-fit">
+                    <div className="flex items-center gap-2 bg-zinc-900 p-1 rounded-xl border border-zinc-800 w-fit">
                         {['customers', 'payments', 'products', 'invoices', 'subscriptions'].map(tab => (
                             <button
                                 key={tab}
                                 onClick={() => setActiveTab(tab)}
-                                className={`px-6 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${activeTab === tab ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20' : 'text-zinc-500 hover:text-zinc-300'}`}
+                                className={`px-6 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${activeTab === tab ? 'bg-indigo-500 text-zinc-100 shadow-lg shadow-blue-500/20' : 'text-zinc-500 hover:text-zinc-300'}`}
                             >
                                 {tab === 'products' ? 'Products and Prices' : tab.charAt(0).toUpperCase() + tab.slice(1)}
                             </button>
@@ -826,7 +827,7 @@ const StripePage = () => {
                                 placeholder={activeTab === 'products' ? "Filter by Product ID..." : "Filter by Customer ID..."}
                                 value={activeTab === 'products' ? productIdFilter : customerIdFilter}
                                 onChange={(e) => activeTab === 'products' ? setProductIdFilter(e.target.value) : setCustomerIdFilter(e.target.value)}
-                                className="bg-zinc-900/50 border border-zinc-800 rounded-lg pl-9 pr-4 py-2 text-xs text-zinc-300 focus:border-blue-500/50 outline-none w-64 transition-all"
+                                className="bg-zinc-900 border border-zinc-800 rounded-lg pl-9 pr-4 py-2 text-xs text-zinc-300 focus:border-indigo-500/50 outline-none w-64 transition-all"
                             />
                         </div>
                     </div>
@@ -835,8 +836,8 @@ const StripePage = () => {
 
             <div className="flex-1 flex flex-col min-h-0 relative">
                 {isLoading && data.length > 0 && (
-                    <div className="absolute inset-0 bg-black/20 backdrop-blur-[1px] z-20 flex items-center justify-center rounded-xl">
-                        <Activity className="animate-spin text-blue-500" size={32} />
+                    <div className="absolute inset-0 bg-zinc-950 backdrop-blur-[1px] z-20 flex items-center justify-center rounded-xl">
+                        <Activity className="animate-spin text-indigo-400" size={32} />
                     </div>
                 )}
                 {renderTable()}
@@ -976,24 +977,24 @@ const SendGridPage = () => {
     return (
         <div className="flex flex-col h-[calc(100vh-2rem)] gap-6 animate-in fade-in duration-500">
             <div className="space-y-1">
-                <h2 className="text-3xl font-bold tracking-tight text-white">SendGrid Integration</h2>
+                <h2 className="text-3xl font-bold tracking-tight text-zinc-100">SendGrid Integration</h2>
                 <p className="text-zinc-500 text-sm">Send transactional emails instantly using the SendGrid API.</p>
             </div>
 
             <div className="flex-1 flex flex-col items-center justify-center p-4">
-                <div className="w-full max-w-2xl glass-darker rounded-2xl p-8 border border-white/5 shadow-2xl space-y-8 animate-in slide-in-from-bottom-4 duration-500">
-                    <div className="flex items-center justify-between border-b border-white/10 pb-6">
+                <div className="w-full max-w-2xl glass-darker rounded-2xl p-8 border border-zinc-800 shadow-2xl space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+                    <div className="flex items-center justify-between border-b border-zinc-800 pb-6">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-xl bg-blue-600/10 flex items-center justify-center border border-blue-500/20">
-                                <Mail className="text-blue-400" size={24} />
+                            <div className="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/50">
+                                <Mail className="text-indigo-400" size={24} />
                             </div>
                             <div>
-                                <h3 className="text-xl font-semibold text-white">New Message</h3>
+                                <h3 className="text-xl font-semibold text-zinc-100">New Message</h3>
                                 <p className="text-zinc-500 text-xs">Fill in the details below to send your email.</p>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-4 bg-black/40 p-1.5 rounded-xl border border-white/5">
+                        <div className="flex items-center gap-4 bg-zinc-950 p-1.5 rounded-xl border border-zinc-800">
                             {[
                                 { id: 'with', label: 'With Template' },
                                 { id: 'without', label: 'Without Template' }
@@ -1009,10 +1010,10 @@ const SendGridPage = () => {
                                         }}
                                         className="hidden"
                                     />
-                                    <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all ${sendMode === mode.id ? 'border-blue-500 bg-blue-500/20' : 'border-zinc-700'}`}>
+                                    <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all ${sendMode === mode.id ? 'border-indigo-500 bg-blue-500/20' : 'border-zinc-800'}`}>
                                         {sendMode === mode.id && <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />}
                                     </div>
-                                    <span className={`text-xs font-medium transition-colors ${sendMode === mode.id ? 'text-white' : 'text-zinc-500 group-hover:text-zinc-300'}`}>
+                                    <span className={`text-xs font-medium transition-colors ${sendMode === mode.id ? 'text-zinc-100' : 'text-zinc-500 group-hover:text-zinc-300'}`}>
                                         {mode.label}
                                     </span>
                                 </label>
@@ -1033,7 +1034,7 @@ const SendGridPage = () => {
                                 <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider ml-1">To (Email)</label>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <Globe size={14} className="text-zinc-600 group-focus-within:text-blue-500 transition-colors" />
+                                        <Globe size={14} className="text-zinc-600 group-focus-within:text-indigo-400 transition-colors" />
                                     </div>
                                     <input
                                         type="email"
@@ -1041,7 +1042,7 @@ const SendGridPage = () => {
                                         placeholder="recipient@example.com"
                                         value={formData.to}
                                         onChange={(e) => setFormData({ ...formData, to: e.target.value })}
-                                        className={`w-full bg-black/40 border ${error && !validateEmail(formData.to) && formData.to ? 'border-rose-500/50' : 'border-white/10'} rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-300 focus:border-blue-500/50 outline-none transition-all`}
+                                        className={`w-full bg-zinc-950 border ${error && !validateEmail(formData.to) && formData.to ? 'border-rose-500/50' : 'border-zinc-800'} rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-300 focus:border-indigo-500/50 outline-none transition-all`}
                                     />
                                 </div>
                             </div>
@@ -1055,7 +1056,7 @@ const SendGridPage = () => {
                                         placeholder="Enter subject line..."
                                         value={formData.subject}
                                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                                        className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-300 focus:border-blue-500/50 outline-none transition-all"
+                                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-300 focus:border-indigo-500/50 outline-none transition-all"
                                     />
                                 </div>
                             ) : (
@@ -1063,12 +1064,12 @@ const SendGridPage = () => {
                                     <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider ml-1">Template</label>
                                     <div className="relative group">
                                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                            <Layers size={14} className="text-zinc-600 group-focus-within:text-blue-500 transition-colors" />
+                                            <Layers size={14} className="text-zinc-600 group-focus-within:text-indigo-400 transition-colors" />
                                         </div>
                                         <select
                                             value={selectedTemplate}
                                             onChange={(e) => setSelectedTemplate(e.target.value)}
-                                            className="w-full bg-black/40 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-300 focus:border-blue-500/50 outline-none transition-all appearance-none cursor-pointer"
+                                            className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-300 focus:border-indigo-500/50 outline-none transition-all appearance-none cursor-pointer"
                                         >
                                             {templates.map(t => (
                                                 <option key={t.id} value={t.id} className="bg-zinc-900">{t.label}</option>
@@ -1091,14 +1092,14 @@ const SendGridPage = () => {
                                     placeholder="Write your message here..."
                                     value={formData.content}
                                     onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-300 focus:border-blue-500/50 outline-none transition-all resize-none"
+                                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-300 focus:border-indigo-500/50 outline-none transition-all resize-none"
                                 />
                             </div>
                         )}
 
                         <div className="pt-4 flex items-center justify-between">
                             <div className="flex items-center gap-2 text-xs text-zinc-500 italic">
-                                <CheckCircle2 size={12} className="text-blue-500/50" />
+                                <CheckCircle2 size={12} className="text-indigo-400/50" />
                                 Sent via secured API gateway
                             </div>
                             <Button
@@ -1349,18 +1350,18 @@ const VisualDataLabPage = () => {
     return (
         <div className="flex flex-col h-full gap-6 animate-in fade-in duration-500 overflow-y-auto pr-2 custom-scrollbar">
             <div className="space-y-1">
-                <h2 className="text-3xl font-bold tracking-tight text-white italic">Visual Data Lab</h2>
+                <h2 className="text-3xl font-bold tracking-tight text-zinc-100 italic">Visual Data Lab</h2>
                 <p className="text-zinc-500 text-sm">Dynamic image generator and database storage with different sizes.</p>
             </div>
 
             <div className="flex-1 flex flex-col gap-6 overflow-hidden">
                 {/* Section 1: Generator */}
-                <div className="glass-darker p-8 rounded-2xl border border-white/5 relative group shrink-0">
+                <div className="glass-darker p-8 rounded-2xl border border-zinc-800 relative group shrink-0">
                     <div className="flex flex-col items-center gap-8">
                         {/* Image Viewer */}
                         <div className="relative group/img">
                             <div className="absolute -inset-4 bg-blue-500/10 rounded-3xl blur-2xl opacity-0 group-hover/img:opacity-100 transition-all duration-500" />
-                            <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black/40">
+                            <div className="relative rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl bg-zinc-950">
                                 <img
                                     src={imageUrl}
                                     alt="Visual Lab Resource"
@@ -1368,15 +1369,15 @@ const VisualDataLabPage = () => {
                                     style={{ width: imageSize, height: imageSize }}
                                     key={imageUrl} // Important to show loading state on URL change
                                 />
-                                <div className="absolute top-4 right-4 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 text-xs font-mono text-blue-400">
+                                <div className="absolute top-4 right-4 bg-zinc-950 backdrop-blur-md px-3 py-1.5 rounded-lg border border-zinc-800 text-xs font-mono text-indigo-400">
                                     ID: {imageId}
                                 </div>
                             </div>
                         </div>
 
                         {/* Toolbar */}
-                        <div className="flex flex-wrap items-center justify-center gap-4 bg-black/40 p-2 rounded-2xl border border-white/5 backdrop-blur-xl">
-                            <div className="flex items-center gap-2 px-3 border-r border-white/10 mr-2">
+                        <div className="flex flex-wrap items-center justify-center gap-4 bg-zinc-950 p-2 rounded-2xl border border-zinc-800 backdrop-blur-xl">
+                            <div className="flex items-center gap-2 px-3 border-r border-zinc-800 mr-2">
                                 <LayoutPanelTop size={16} className="text-zinc-500" />
                                 <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Size</span>
                             </div>
@@ -1386,37 +1387,37 @@ const VisualDataLabPage = () => {
                                     <button
                                         key={s}
                                         onClick={() => setImageSize(s)}
-                                        className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${imageSize === s ? 'bg-blue-600 text-white shadow-lg' : 'bg-white/5 text-zinc-500 hover:text-zinc-300'}`}
+                                        className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${imageSize === s ? 'bg-indigo-500 text-zinc-100 shadow-lg' : 'bg-zinc-800 text-zinc-500 hover:text-zinc-300'}`}
                                     >
                                         {s}x{s}
                                     </button>
                                 ))}
                             </div>
 
-                            <div className="h-4 w-px bg-white/10 mx-2" />
+                            <div className="h-4 w-px bg-zinc-800 mx-2" />
 
                             <div className="flex gap-2">
                                 <button
                                     onClick={handleRandomize}
-                                    className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-white transition-all group/btn"
+                                    className="p-2 bg-zinc-800 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-zinc-100 transition-all group/btn"
                                     title="Randomize ID"
                                 >
                                     <RefreshCw size={18} className="group-active/btn:rotate-180 transition-transform duration-500" />
                                 </button>
                                 <button
                                     onClick={handleReset}
-                                    className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-white transition-all"
+                                    className="p-2 bg-zinc-800 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-zinc-100 transition-all"
                                     title="Reset to 1"
                                 >
                                     <Clock size={18} />
                                 </button>
                             </div>
 
-                            <div className="h-4 w-px bg-white/10 mx-2" />
+                            <div className="h-4 w-px bg-zinc-800 mx-2" />
 
                             <button
                                 onClick={() => handleOpenModal()}
-                                className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-8 py-2 rounded-xl text-sm font-bold shadow-lg shadow-blue-500/20 transition-all active:scale-95"
+                                className="flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-zinc-100 px-8 py-2 rounded-xl text-sm font-bold shadow-lg shadow-blue-500/20 transition-all active:scale-95"
                             >
                                 <Save size={18} />
                                 Save
@@ -1426,14 +1427,14 @@ const VisualDataLabPage = () => {
                 </div>
 
                 {/* Section 2: Persistence Manager */}
-                <div className="flex-1 glass-darker rounded-2xl border border-white/5 flex flex-col min-h-0">
-                    <div className="flex items-center justify-between px-8 py-4 border-b border-white/10">
+                <div className="flex-1 glass-darker rounded-2xl border border-zinc-800 flex flex-col min-h-0">
+                    <div className="flex items-center justify-between px-8 py-4 border-b border-zinc-800">
                         <div className="flex items-center gap-8">
                             {['live', 'json'].map(tab => (
                                 <button
                                     key={tab}
                                     onClick={() => setActiveTab(tab)}
-                                    className={`relative py-2 text-sm font-bold tracking-wider transition-all uppercase ${activeTab === tab ? 'text-blue-400' : 'text-zinc-500 hover:text-zinc-300'}`}
+                                    className={`relative py-2 text-sm font-bold tracking-wider transition-all uppercase ${activeTab === tab ? 'text-indigo-400' : 'text-zinc-500 hover:text-zinc-300'}`}
                                 >
                                     {tab === 'live' ? 'Live Data (Table)' : 'JSON View'}
                                     {activeTab === tab && <div className="absolute -bottom-4 left-0 right-0 h-0.5 bg-blue-500" />}
@@ -1450,7 +1451,7 @@ const VisualDataLabPage = () => {
                         {activeTab === 'live' ? (
                             records.length > 0 ? (
                                 <table className="w-full text-sm">
-                                    <thead className="sticky top-0 bg-zinc-900/95 backdrop-blur-md z-10 border-b border-white/10 uppercase font-bold text-zinc-500 tracking-widest text-xs">
+                                    <thead className="sticky top-0 bg-zinc-900 backdrop-blur-md z-10 border-b border-zinc-800 uppercase font-bold text-zinc-500 tracking-widest text-xs">
                                         <tr className="text-left">
                                             <th className="px-6 py-4">ID</th>
                                             <th className="px-6 py-4">Ref ID</th>
@@ -1468,10 +1469,10 @@ const VisualDataLabPage = () => {
                                             <tr
                                                 key={record.id}
                                                 onClick={() => setImageId(record.refId)}
-                                                className="hover:bg-white/5 transition-colors group/row border-b border-white/5 cursor-pointer active:bg-blue-600/5"
+                                                className="hover:bg-zinc-800 transition-colors group/row border-b border-zinc-800 cursor-pointer active:bg-indigo-500/5"
                                             >
                                                 <td className="px-6 py-4 text-emerald-500 font-bold tracking-widest text-xs">••••••</td>
-                                                <td className="px-6 py-4 text-blue-400 font-bold">{record.refId}</td>
+                                                <td className="px-6 py-4 text-indigo-400 font-bold">{record.refId}</td>
                                                 <td className="px-6 py-4 text-zinc-300 font-medium truncate max-w-[120px]" title={record.title}>{record.title}</td>
                                                 <td className="px-6 py-4">
                                                     <span className="text-sm font-bold text-yellow-500">{Number(record.rating).toFixed(1)}</span>
@@ -1495,7 +1496,7 @@ const VisualDataLabPage = () => {
                                                             e.stopPropagation();
                                                             window.open(record.url, '_blank');
                                                         }}
-                                                        className="text-blue-400 hover:text-blue-300 flex items-center gap-1.5 group/url transition-colors"
+                                                        className="text-indigo-400 hover:text-blue-300 flex items-center gap-1.5 group/url transition-colors"
                                                     >
                                                         <Globe size={12} className="group-hover/url:rotate-12 transition-transform" />
                                                         <span className="text-xs border-b border-blue-400/30">Link</span>
@@ -1511,7 +1512,7 @@ const VisualDataLabPage = () => {
                                                                 e.stopPropagation();
                                                                 handleOpenModal(record);
                                                             }}
-                                                            className="p-1.5 hover:bg-blue-600/10 rounded text-zinc-400 hover:text-blue-400 transition-all"
+                                                            className="p-1.5 hover:bg-indigo-500/10 rounded text-zinc-400 hover:text-indigo-400 transition-all"
                                                             title="Edit Record"
                                                         >
                                                             <Pencil size={16} />
@@ -1539,7 +1540,7 @@ const VisualDataLabPage = () => {
                             )
                         ) : (
                             <div className="p-8 h-full">
-                                <pre className="bg-black/50 p-6 rounded-2xl border border-white/5 h-full overflow-auto text-xs text-blue-400/80 font-mono leading-relaxed">
+                                <pre className="bg-zinc-950 p-6 rounded-2xl border border-zinc-800 h-full overflow-auto text-xs text-indigo-400/80 font-mono leading-relaxed">
                                     {JSON.stringify(records.map(({ id, ...rest }) => rest), null, 2)}
                                 </pre>
                             </div>
@@ -1551,19 +1552,19 @@ const VisualDataLabPage = () => {
             {/* Modal de Captura de Datos */}
             {showModal && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center animate-in fade-in duration-300">
-                    <div className="absolute inset-0 bg-black/90 backdrop-blur-xl" onClick={() => setShowModal(false)} />
-                    <div className="relative w-full max-w-2xl glass-darker border border-white/10 rounded-2xl shadow-2xl p-8 animate-in zoom-in-95 duration-200">
-                        <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
+                    <div className="absolute inset-0 bg-zinc-950 backdrop-blur-xl" onClick={() => setShowModal(false)} />
+                    <div className="relative w-full max-w-2xl glass-darker border border-zinc-800 rounded-2xl shadow-2xl p-8 animate-in zoom-in-95 duration-200">
+                        <div className="flex items-center justify-between mb-8 pb-4 border-b border-zinc-800">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-blue-600/10 flex items-center justify-center border border-blue-500/20 text-blue-400">
+                                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/50 text-indigo-400">
                                     <Save size={20} />
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-bold text-white uppercase tracking-wider">{editingRecord ? 'Update Record' : 'Capture Data'}</h3>
+                                    <h3 className="text-xl font-bold text-zinc-100 uppercase tracking-wider">{editingRecord ? 'Update Record' : 'Capture Data'}</h3>
                                     <p className="text-zinc-500 text-xs font-mono">DB Persistence / PicSum Ref: {imageId}</p>
                                 </div>
                             </div>
-                            <button onClick={() => setShowModal(false)} className="text-zinc-500 hover:text-white transition-all"><Plus size={24} className="rotate-45" /></button>
+                            <button onClick={() => setShowModal(false)} className="text-zinc-500 hover:text-zinc-100 transition-all"><Plus size={24} className="rotate-45" /></button>
                         </div>
 
                         <div className="grid grid-cols-2 gap-8 mb-8">
@@ -1571,13 +1572,13 @@ const VisualDataLabPage = () => {
                             <div className="space-y-6">
                                 <div className="space-y-2">
                                     <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest ml-1">Preview</label>
-                                    <div className="aspect-square w-full rounded-xl overflow-hidden border border-white/10 bg-black/40">
+                                    <div className="aspect-square w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
                                         <img src={imageUrl} alt="Preview" className="w-full h-full object-cover grayscale brightness-50" />
                                     </div>
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest ml-1">Metadata (JSONB)</label>
-                                    <div className="p-4 rounded-xl bg-black/40 border border-white/5 font-mono text-xs text-blue-400/60 leading-relaxed">
+                                    <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs text-indigo-400/60 leading-relaxed">
                                         {"{"}<br />
                                         &nbsp;&nbsp;"width": {imageSize},<br />
                                         &nbsp;&nbsp;"height": {imageSize},<br />
@@ -1598,7 +1599,7 @@ const VisualDataLabPage = () => {
                                         placeholder="e.g. Sunset in Malibu"
                                         value={formData.title}
                                         onChange={e => setFormData({ ...formData, title: e.target.value })}
-                                        className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:border-blue-500 outline-none transition-all placeholder:text-zinc-700"
+                                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:border-indigo-500 outline-none transition-all placeholder:text-zinc-700"
                                     />
                                 </div>
 
@@ -1609,12 +1610,12 @@ const VisualDataLabPage = () => {
                                             type="number"
                                             value={imageId}
                                             disabled
-                                            className="w-full bg-zinc-900/50 border border-white/5 rounded-xl px-4 py-3 text-sm text-zinc-500 outline-none cursor-not-allowed"
+                                            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-500 outline-none cursor-not-allowed"
                                         />
                                     </div>
                                     <div className="space-y-2 col-span-2">
                                         <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest ml-1">Quality Percieved (0.5 - 5.0)</label>
-                                        <div className="flex gap-2 p-4 rounded-xl bg-black/40 border border-white/10 items-center justify-center">
+                                        <div className="flex gap-2 p-4 rounded-xl bg-zinc-950 border border-zinc-800 items-center justify-center">
                                             <VisualStarRating
                                                 value={formData.quality}
                                                 onChange={(v) => setFormData({ ...formData, quality: v })}
@@ -1632,19 +1633,19 @@ const VisualDataLabPage = () => {
                                         type="datetime-local"
                                         value={formData.captureDate}
                                         onChange={e => setFormData({ ...formData, captureDate: e.target.value })}
-                                        className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:border-blue-500 outline-none transition-all"
+                                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:border-indigo-500 outline-none transition-all"
                                     />
                                 </div>
 
-                                <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5">
+                                <div className="flex items-center justify-between p-4 rounded-xl bg-zinc-800 border border-zinc-800">
                                     <div className="flex flex-col">
-                                        <span className="text-xs font-bold text-white uppercase tracking-widest text-xs">Public Access</span>
+                                        <span className="text-xs font-bold text-zinc-100 uppercase tracking-widest text-xs">Public Access</span>
                                         <span className="text-[8px] text-zinc-500 font-mono uppercase">Boolean Type</span>
                                     </div>
                                     <button
                                         type="button"
                                         onClick={() => setFormData({ ...formData, isPublic: !formData.isPublic })}
-                                        className={`transition-all ${formData.isPublic ? 'text-blue-500' : 'text-zinc-700'}`}
+                                        className={`transition-all ${formData.isPublic ? 'text-indigo-400' : 'text-zinc-700'}`}
                                     >
                                         {formData.isPublic ? <ToggleRight size={32} /> : <ToggleLeft size={32} />}
                                     </button>
@@ -1655,14 +1656,14 @@ const VisualDataLabPage = () => {
                         <div className="flex gap-4">
                             <button
                                 onClick={() => setShowModal(false)}
-                                className="flex-1 py-4 bg-white/5 hover:bg-white/10 rounded-xl text-zinc-400 font-bold tracking-widest uppercase text-xs transition-all"
+                                className="flex-1 py-4 bg-zinc-800 hover:bg-zinc-800 rounded-xl text-zinc-400 font-bold tracking-widest uppercase text-xs transition-all"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={handleSaveRecord}
                                 disabled={!formData.title || isSaving}
-                                className="flex-1 py-4 bg-blue-600 hover:bg-blue-500 disabled:bg-zinc-800 disabled:text-zinc-600 rounded-xl text-white font-bold tracking-widest uppercase text-xs shadow-lg shadow-blue-500/20 transition-all active:scale-95 flex items-center justify-center gap-2"
+                                className="flex-1 py-4 bg-indigo-500 hover:bg-indigo-400 disabled:bg-zinc-800 disabled:text-zinc-600 rounded-xl text-zinc-100 font-bold tracking-widest uppercase text-xs shadow-lg shadow-blue-500/20 transition-all active:scale-95 flex items-center justify-center gap-2"
                             >
                                 {isSaving ? <Activity className="animate-spin" size={16} /> : <Save size={16} />}
                                 {editingRecord ? 'Update' : 'Confirm'}
@@ -1675,29 +1676,29 @@ const VisualDataLabPage = () => {
             {/* Modal de Confirmación de Borrado */}
             {showDeleteConfirm && recordToDelete && (
                 <div className="fixed inset-0 z-[110] flex items-center justify-center animate-in fade-in duration-300">
-                    <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setShowDeleteConfirm(false)} />
-                    <div className="relative w-full max-w-sm glass-darker p-8 border border-white/10 rounded-2xl shadow-2xl animate-in zoom-in-95 duration-200">
+                    <div className="absolute inset-0 bg-zinc-950 backdrop-blur-md" onClick={() => setShowDeleteConfirm(false)} />
+                    <div className="relative w-full max-w-sm glass-darker p-8 border border-zinc-800 rounded-2xl shadow-2xl animate-in zoom-in-95 duration-200">
                         <div className="flex flex-col items-center text-center space-y-4">
                             <div className="w-16 h-16 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500 mb-2">
                                 <AlertCircle size={32} />
                             </div>
-                            <h3 className="text-xl font-bold text-white uppercase tracking-wider">Delete Record?</h3>
+                            <h3 className="text-xl font-bold text-zinc-100 uppercase tracking-wider">Delete Record?</h3>
                             <p className="text-zinc-400 text-sm">
-                                Are you sure you want to delete <span className="text-white font-bold italic">{recordToDelete.title}</span>? This action cannot be undone.
+                                Are you sure you want to delete <span className="text-zinc-100 font-bold italic">{recordToDelete.title}</span>? This action cannot be undone.
                             </p>
                         </div>
 
                         <div className="flex gap-3 mt-8">
                             <button
                                 onClick={() => setShowDeleteConfirm(false)}
-                                className="flex-1 py-3 bg-white/5 hover:bg-white/10 rounded-xl text-zinc-400 font-bold tracking-widest uppercase text-xs transition-all"
+                                className="flex-1 py-3 bg-zinc-800 hover:bg-zinc-800 rounded-xl text-zinc-400 font-bold tracking-widest uppercase text-xs transition-all"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={confirmDeleteRecord}
                                 disabled={isSaving}
-                                className="flex-1 py-3 bg-rose-600 hover:bg-rose-500 disabled:bg-zinc-800 disabled:text-zinc-600 rounded-xl text-white font-bold tracking-widest uppercase text-xs shadow-lg shadow-rose-500/20 transition-all active:scale-95 flex items-center justify-center gap-2"
+                                className="flex-1 py-3 bg-rose-600 hover:bg-rose-500 disabled:bg-zinc-800 disabled:text-zinc-600 rounded-xl text-zinc-100 font-bold tracking-widest uppercase text-xs shadow-lg shadow-rose-500/20 transition-all active:scale-95 flex items-center justify-center gap-2"
                             >
                                 {isSaving ? <Activity className="animate-spin" size={16} /> : <Trash2 size={14} />}
                                 Delete
@@ -1716,17 +1717,17 @@ const TwilioPage = () => {
     return (
         <div className="flex flex-col h-[calc(100vh-2rem)] gap-6 animate-in fade-in duration-500">
             <div className="space-y-1">
-                <h2 className="text-3xl font-bold tracking-tight text-white">Twilio Integration</h2>
+                <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Twilio Integration</h2>
                 <p className="text-zinc-500 text-sm">Manage SMS and communication services through the Twilio API.</p>
             </div>
 
             <div className="flex-1 flex items-center justify-center p-4">
-                <div className="glass-darker rounded-2xl p-12 border border-white/5 shadow-2xl flex flex-col items-center gap-6 max-w-md text-center">
+                <div className="glass-darker rounded-2xl p-12 border border-zinc-800 shadow-2xl flex flex-col items-center gap-6 max-w-md text-center">
                     <div className="w-20 h-20 rounded-2xl bg-rose-600/10 flex items-center justify-center border border-rose-500/20">
                         <MessageSquare className="text-rose-400" size={40} />
                     </div>
                     <div className="space-y-2">
-                        <h3 className="text-2xl font-bold text-white">Coming Soon</h3>
+                        <h3 className="text-2xl font-bold text-zinc-100">Coming Soon</h3>
                         <p className="text-zinc-500 text-sm">Twilio integration features are currently under development. Stay tuned for updates!</p>
                     </div>
                 </div>
@@ -2268,16 +2269,16 @@ const RelationalDataHubPage = () => {
         const { type, data } = item;
         return (
             <div className="fixed inset-0 z-[100] flex items-center justify-center animate-in fade-in duration-300">
-                <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-                <div className="relative w-full max-w-lg glass-darker border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-                    <div className="p-6 border-b border-white/5 flex items-center justify-between">
+                <div className="absolute inset-0 bg-zinc-950 backdrop-blur-sm" onClick={onClose} />
+                <div className="relative w-full max-w-lg glass-darker border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+                    <div className="p-6 border-b border-zinc-800 flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            {type === 'teacher' && <GraduationCap className="text-blue-500" />}
+                            {type === 'teacher' && <GraduationCap className="text-indigo-400" />}
                             {type === 'student' && <Users className="text-emerald-500" />}
                             {type === 'course' && <BookOpen className="text-purple-500" />}
-                            <h3 className="text-lg font-bold text-white uppercase tracking-wider">{type} Details</h3>
+                            <h3 className="text-lg font-bold text-zinc-100 uppercase tracking-wider">{type} Details</h3>
                         </div>
-                        <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors"><Plus size={18} className="rotate-45" /></button>
+                        <button onClick={onClose} className="p-2 hover:bg-zinc-800 rounded-full transition-colors"><Plus size={18} className="rotate-45" /></button>
                     </div>
                     <div className="p-6 overflow-auto max-h-[70vh]">
                         <div className="grid grid-cols-1 gap-4">
@@ -2286,7 +2287,7 @@ const RelationalDataHubPage = () => {
                                 return (
                                     <div key={key} className="space-y-1">
                                         <p className="text-[10px] text-zinc-500 uppercase font-black tracking-widest">{key.replace(/_/g, ' ').replace(/([A-Z])/g, ' $1')}</p>
-                                        <div className="p-3 bg-white/5 rounded-lg border border-white/5 text-sm text-zinc-200 font-mono break-all">
+                                        <div className="p-3 bg-zinc-800 rounded-lg border border-zinc-800 text-sm text-zinc-200 font-mono break-all">
                                             {typeof value === 'object' ? JSON.stringify(value, null, 2) : String(value)}
                                         </div>
                                     </div>
@@ -2312,7 +2313,7 @@ const RelationalDataHubPage = () => {
             </div>
 
             <div className="space-y-1">
-                <h2 className="text-3xl font-bold tracking-tight text-white">Relational Data Hub</h2>
+                <h2 className="text-3xl font-bold tracking-tight text-zinc-100">Relational Data Hub</h2>
                 <p className="text-zinc-500 text-sm">Manage complex relational flows and test database integrity.</p>
             </div>
 
@@ -2320,25 +2321,25 @@ const RelationalDataHubPage = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <Card className="flex flex-col gap-6">
                     <div className="flex items-center gap-3">
-                        <GraduationCap className="text-blue-500" size={24} />
-                        <h3 className="text-lg font-semibold text-white">Teacher Seeder</h3>
+                        <GraduationCap className="text-indigo-400" size={24} />
+                        <h3 className="text-lg font-semibold text-zinc-100">Teacher Seeder</h3>
                     </div>
                     <form onSubmit={handleAddTeacher} className="grid grid-cols-2 gap-4">
-                        <input placeholder="First Name" value={teacherForm.first_name} onChange={e => setTeacherForm({ ...teacherForm, first_name: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-blue-500" required />
-                        <input placeholder="Last Name" value={teacherForm.last_name} onChange={e => setTeacherForm({ ...teacherForm, last_name: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-blue-500" required />
-                        <input placeholder="Email" type="email" value={teacherForm.email} onChange={e => setTeacherForm({ ...teacherForm, email: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-blue-500 col-span-2" required />
-                        <input placeholder="Specialization" value={teacherForm.specialization} onChange={e => setTeacherForm({ ...teacherForm, specialization: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-blue-500" required />
-                        <input placeholder="Exp. Years" type="number" value={teacherForm.years_of_experience} onChange={e => setTeacherForm({ ...teacherForm, years_of_experience: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-blue-500" required />
+                        <input placeholder="First Name" value={teacherForm.first_name} onChange={e => setTeacherForm({ ...teacherForm, first_name: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-indigo-500" required />
+                        <input placeholder="Last Name" value={teacherForm.last_name} onChange={e => setTeacherForm({ ...teacherForm, last_name: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-indigo-500" required />
+                        <input placeholder="Email" type="email" value={teacherForm.email} onChange={e => setTeacherForm({ ...teacherForm, email: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-indigo-500 col-span-2" required />
+                        <input placeholder="Specialization" value={teacherForm.specialization} onChange={e => setTeacherForm({ ...teacherForm, specialization: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-indigo-500" required />
+                        <input placeholder="Exp. Years" type="number" value={teacherForm.years_of_experience} onChange={e => setTeacherForm({ ...teacherForm, years_of_experience: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-indigo-500" required />
                         <div className="col-span-2 flex items-end gap-4">
                             <div className="flex-1 space-y-1">
                                 <label className="text-[10px] text-zinc-500 uppercase font-bold ml-1 flex items-center gap-2">
                                     <Code size={10} /> Availability (JSONB)
                                 </label>
-                                <textarea placeholder='{"day": "time"}' rows={2} value={teacherForm.availability_schedule} onChange={e => setTeacherForm({ ...teacherForm, availability_schedule: e.target.value })} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono outline-none focus:border-blue-500 resize-none" />
+                                <textarea placeholder='{"day": "time"}' rows={2} value={teacherForm.availability_schedule} onChange={e => setTeacherForm({ ...teacherForm, availability_schedule: e.target.value })} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono outline-none focus:border-indigo-500 resize-none" />
                             </div>
                             <div className="flex items-center gap-2 pb-3">
                                 <span className="text-xs text-zinc-500 uppercase font-bold">Active</span>
-                                <button type="button" onClick={() => setTeacherForm({ ...teacherForm, is_active: !teacherForm.is_active })} className={`w-12 h-6 rounded-full p-1 transition-colors ${teacherForm.is_active ? 'bg-blue-600' : 'bg-zinc-700'}`}>
+                                <button type="button" onClick={() => setTeacherForm({ ...teacherForm, is_active: !teacherForm.is_active })} className={`w-12 h-6 rounded-full p-1 transition-colors ${teacherForm.is_active ? 'bg-indigo-500' : 'bg-zinc-800'}`}>
                                     <div className={`w-4 h-4 bg-white rounded-full transition-transform ${teacherForm.is_active ? 'translate-x-6' : ''}`} />
                                 </button>
                             </div>
@@ -2348,7 +2349,7 @@ const RelationalDataHubPage = () => {
                     <div className="space-y-2 border-t border-zinc-800 pt-4">
                         <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Recent Records</p>
                         {recentTeachers.map(t => (
-                            <div key={t.id} className="flex items-center justify-between p-2 bg-white/5 rounded-lg border border-white/5 group">
+                            <div key={t.id} className="flex items-center justify-between p-2 bg-zinc-800 rounded-lg border border-zinc-800 group">
                                 <span className="text-xs text-zinc-400">{t.first_name} {t.last_name}</span>
                                 <button onClick={() => handleDelete('teacher', t.id)} className="text-zinc-600 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all"><Trash size={14} /></button>
                             </div>
@@ -2359,7 +2360,7 @@ const RelationalDataHubPage = () => {
                 <Card className="flex flex-col gap-6">
                     <div className="flex items-center gap-3">
                         <Users className="text-emerald-500" size={24} />
-                        <h3 className="text-lg font-semibold text-white">Student Seeder</h3>
+                        <h3 className="text-lg font-semibold text-zinc-100">Student Seeder</h3>
                     </div>
                     <form onSubmit={handleAddStudent} className="grid grid-cols-2 gap-4">
                         <input placeholder="First Name" value={studentForm.first_name} onChange={e => setStudentForm({ ...studentForm, first_name: e.target.value })} className="bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm outline-none focus:border-emerald-500" required />
@@ -2383,7 +2384,7 @@ const RelationalDataHubPage = () => {
                             </div>
                             <div className="flex items-center gap-2 pb-2">
                                 <span className="text-xs text-zinc-500 uppercase font-bold">Active</span>
-                                <button type="button" onClick={() => setStudentForm({ ...studentForm, is_active: !studentForm.is_active })} className={`w-12 h-6 rounded-full p-1 transition-colors ${studentForm.is_active ? 'bg-emerald-600' : 'bg-zinc-700'}`}>
+                                <button type="button" onClick={() => setStudentForm({ ...studentForm, is_active: !studentForm.is_active })} className={`w-12 h-6 rounded-full p-1 transition-colors ${studentForm.is_active ? 'bg-emerald-600' : 'bg-zinc-800'}`}>
                                     <div className={`w-4 h-4 bg-white rounded-full transition-transform ${studentForm.is_active ? 'translate-x-6' : ''}`} />
                                 </button>
                             </div>
@@ -2393,7 +2394,7 @@ const RelationalDataHubPage = () => {
                     <div className="space-y-2 border-t border-zinc-800 pt-4">
                         <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Recent Records</p>
                         {recentStudents.map(s => (
-                            <div key={s.id} className="flex items-center justify-between p-2 bg-white/5 rounded-lg border border-white/5 group">
+                            <div key={s.id} className="flex items-center justify-between p-2 bg-zinc-800 rounded-lg border border-zinc-800 group">
                                 <span className="text-xs text-zinc-400">{s.first_name} {s.last_name}</span>
                                 <button onClick={() => handleDelete('student', s.id)} className="text-zinc-600 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all"><Trash size={14} /></button>
                             </div>
@@ -2406,7 +2407,7 @@ const RelationalDataHubPage = () => {
             <Card className="flex flex-col gap-8">
                 <div className="flex items-center gap-3">
                     <Link2 className="text-purple-500" size={24} />
-                    <h3 className="text-lg font-semibold text-white">Course & Relation Builder</h3>
+                    <h3 className="text-lg font-semibold text-zinc-100">Course & Relation Builder</h3>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-4 flex flex-col">
@@ -2428,7 +2429,7 @@ const RelationalDataHubPage = () => {
                                 <div className="space-y-4">
                                     <div className="flex items-center gap-2 pt-2">
                                         <span className="text-xs text-zinc-500 uppercase font-bold">Active</span>
-                                        <button type="button" onClick={() => setCourseForm({ ...courseForm, is_active: !courseForm.is_active })} className={`w-12 h-6 rounded-full p-1 transition-colors ${courseForm.is_active ? 'bg-purple-600' : 'bg-zinc-700'}`}>
+                                        <button type="button" onClick={() => setCourseForm({ ...courseForm, is_active: !courseForm.is_active })} className={`w-12 h-6 rounded-full p-1 transition-colors ${courseForm.is_active ? 'bg-purple-600' : 'bg-zinc-800'}`}>
                                             <div className={`w-4 h-4 bg-white rounded-full transition-transform ${courseForm.is_active ? 'translate-x-6' : ''}`} />
                                         </button>
                                     </div>
@@ -2452,7 +2453,7 @@ const RelationalDataHubPage = () => {
 
                     <div className="space-y-4 flex flex-col">
                         <div className="flex items-center gap-2 mb-2">
-                            <RefreshCw size={16} className="text-amber-400" />
+                            <RefreshCw size={16} className="text-violet-500" />
                             <span className="text-sm font-medium text-zinc-300">N:M Relation (Enrollments)</span>
                         </div>
                         <form onSubmit={handleAddEnrollment} className="space-y-4 flex-1 flex flex-col">
@@ -2479,7 +2480,7 @@ const RelationalDataHubPage = () => {
                                     </div>
                                     <input placeholder="Transaction ID (UUID)" value={enrollmentForm.transaction_id} onChange={e => setEnrollmentForm({ ...enrollmentForm, transaction_id: e.target.value })} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-10 pr-3 py-3 text-sm outline-none focus:border-amber-500" />
                                 </div>
-                                <button type="button" onClick={generateUUID} className="px-4 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg text-zinc-400 hover:text-white transition-all text-xs font-bold uppercase tracking-widest whitespace-nowrap">Gen</button>
+                                <button type="button" onClick={generateUUID} className="px-4 bg-zinc-800 hover:bg-zinc-800 border border-zinc-800 rounded-lg text-zinc-400 hover:text-zinc-100 transition-all text-xs font-bold uppercase tracking-widest whitespace-nowrap">Gen</button>
                             </div>
                             <div className="space-y-1">
                                 <label className="text-[10px] text-zinc-500 uppercase font-bold ml-1">Metadata (JSONB)</label>
@@ -2490,7 +2491,7 @@ const RelationalDataHubPage = () => {
                                     <textarea placeholder='{"key": "value"}' rows={6} value={enrollmentForm.metadata} onChange={e => setEnrollmentForm({ ...enrollmentForm, metadata: e.target.value })} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-10 pr-3 py-3 text-sm font-mono outline-none focus:border-amber-500 resize-none" />
                                 </div>
                             </div>
-                            <Button type="submit" className="w-full bg-amber-600 hover:bg-amber-700 mt-auto">Create Enrollment <RefreshCw size={14} /></Button>
+                            <Button type="submit" className="w-full bg-violet-600 hover:bg-amber-700 mt-auto">Create Enrollment <RefreshCw size={14} /></Button>
                         </form>
                     </div>
                 </div>
@@ -2499,12 +2500,12 @@ const RelationalDataHubPage = () => {
             {/* Section 3: Relational Tree View */}
             <div className="space-y-4">
                 <div className="flex items-center gap-3">
-                    <Database className="text-blue-500" size={24} />
-                    <h3 className="text-lg font-semibold text-white">Relational Tree View (360 View)</h3>
+                    <Database className="text-indigo-400" size={24} />
+                    <h3 className="text-lg font-semibold text-zinc-100">Relational Tree View (360 View)</h3>
                 </div>
-                <div className="glass rounded-xl overflow-hidden border border-white/5 font-sans">
+                <div className="glass rounded-xl overflow-hidden border border-zinc-800 font-sans">
                     <table className="w-full text-base">
-                        <thead className="bg-zinc-900/50 border-b border-white/5 uppercase font-bold text-zinc-500 tracking-widest text-xs">
+                        <thead className="bg-zinc-900 border-b border-zinc-800 uppercase font-bold text-zinc-500 tracking-widest text-xs">
                             <tr>
                                 <th className="px-6 py-4 text-left w-12"></th>
                                 <th className="px-6 py-4 text-left">Course / ID</th>
@@ -2525,7 +2526,7 @@ const RelationalDataHubPage = () => {
 
                                 return (
                                     <React.Fragment key={course.id}>
-                                        <tr className="hover:bg-white/5 transition-colors group border-b border-white/5 last:border-0">
+                                        <tr className="hover:bg-zinc-800 transition-colors group border-b border-zinc-800 last:border-0">
                                             <td className="px-6 py-4">
                                                 <button onClick={() => toggleExpand(course.id)} className={`p-1 hover:bg-zinc-800 rounded transition-transform ${isExpanded ? 'rotate-90' : ''}`}>
                                                     <ChevronRight size={14} className="text-zinc-400" />
@@ -2544,7 +2545,7 @@ const RelationalDataHubPage = () => {
                                                 <div className="flex items-center gap-2">
                                                     <span>{teacher ? `${teacher.firstName || teacher.first_name || ''} ${teacher.lastName || teacher.last_name || ''}` : 'N/A'}</span>
                                                     {teacher && (
-                                                        <button onClick={() => setSelectedDetail({ type: 'teacher', data: teacher })} className="p-1 text-zinc-600 hover:text-blue-400 transition-colors">
+                                                        <button onClick={() => setSelectedDetail({ type: 'teacher', data: teacher })} className="p-1 text-zinc-600 hover:text-indigo-400 transition-colors">
                                                             <Info size={14} />
                                                         </button>
                                                     )}
@@ -2562,15 +2563,15 @@ const RelationalDataHubPage = () => {
                                         </tr>
                                         {isExpanded && (
                                             <tr>
-                                                <td colSpan={6} className="px-12 py-4 bg-black/40">
-                                                    <div className="border border-white/5 rounded-lg overflow-hidden glass-darker">
-                                                        <div className="p-3 bg-white/5 border-b border-white/5 flex items-center gap-2">
+                                                <td colSpan={6} className="px-12 py-4 bg-zinc-950">
+                                                    <div className="border border-zinc-800 rounded-lg overflow-hidden glass-darker">
+                                                        <div className="p-3 bg-zinc-800 border-b border-zinc-800 flex items-center gap-2">
                                                             <Users size={14} className="text-emerald-500" />
                                                             <span className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Enrolled Students</span>
                                                         </div>
                                                         <table className="w-full text-xs">
                                                             <thead>
-                                                                <tr className="bg-white/5 text-zinc-500 border-b border-white/5">
+                                                                <tr className="bg-zinc-800 text-zinc-500 border-b border-zinc-800">
                                                                     <th className="text-left px-4 py-2 uppercase tracking-widest text-[10px]">Student Name</th>
                                                                     <th className="text-left px-4 py-2 uppercase tracking-widest text-[10px]">Enrollment Date</th>
                                                                     <th className="text-left px-4 py-2 uppercase tracking-widest text-[10px]">Metadata</th>
@@ -2581,7 +2582,7 @@ const RelationalDataHubPage = () => {
                                                                 {enrollmentsList.map(enrollment => {
                                                                     const student = enrollment.student || students.find(s => s.id === enrollment.student_id);
                                                                     return (
-                                                                        <tr key={enrollment.id} className="hover:bg-white/5 text-zinc-400 transition-colors group">
+                                                                        <tr key={enrollment.id} className="hover:bg-zinc-800 text-zinc-400 transition-colors group">
                                                                             <td className="px-4 py-2">
                                                                                 <div className="flex items-center gap-2">
                                                                                     <span className="text-zinc-300 font-medium">
@@ -2596,7 +2597,7 @@ const RelationalDataHubPage = () => {
                                                                             </td>
                                                                             <td className="px-4 py-2 font-mono text-xs">{enrollment.enrollmentDate || enrollment.enrollment_date}</td>
                                                                             <td className="px-4 py-2">
-                                                                                <code className="bg-black/50 px-2 py-0.5 rounded text-xs text-amber-500/80 font-mono">
+                                                                                <code className="bg-zinc-950 px-2 py-0.5 rounded text-xs text-amber-500/80 font-mono">
                                                                                     {typeof enrollment.metadata === 'object' ? JSON.stringify(enrollment.metadata) : enrollment.metadata}
                                                                                 </code>
                                                                             </td>
@@ -2905,7 +2906,7 @@ const APIDashboard = () => {
         <div className="flex flex-col h-[calc(100vh-2rem)] gap-4 animate-in fade-in duration-500">
             <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-4">
-                    <h2 className="text-2xl font-bold tracking-tight text-white">API Dashboard</h2>
+                    <h2 className="text-2xl font-bold tracking-tight text-zinc-100">API Dashboard</h2>
                     <div className="h-6 w-px bg-zinc-800" />
                     <div className="flex items-center gap-2">
                         <Globe size={14} className="text-zinc-500" />
@@ -2922,7 +2923,7 @@ const APIDashboard = () => {
             {/* Header Bar */}
             <div className="flex items-center gap-2 p-2 glass rounded-lg">
                 <select
-                    className="bg-zinc-800 border-none rounded text-xs font-bold px-3 py-2 text-blue-400 cursor-pointer"
+                    className="bg-zinc-800 border-none rounded text-xs font-bold px-3 py-2 text-indigo-400 cursor-pointer"
                     value={method}
                     onChange={(e) => setMethod(e.target.value)}
                 >
@@ -2936,7 +2937,7 @@ const APIDashboard = () => {
                         type="text"
                         value={url}
                         onChange={(e) => setUrl(e.target.value)}
-                        className="w-full bg-zinc-800/50 border border-zinc-700/50 rounded px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:ring-1 focus:ring-blue-500/50"
+                        className="w-full bg-zinc-800 border border-zinc-800/50 rounded px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:ring-1 focus:ring-blue-500/50"
                         placeholder="Enter request URL"
                     />
                     <div className="absolute left-0 -bottom-6 text-xs text-zinc-600 opacity-0 group-focus-within:opacity-100 transition-opacity whitespace-nowrap">
@@ -2957,7 +2958,7 @@ const APIDashboard = () => {
                             <button
                                 key={tab}
                                 onClick={() => setActiveTab(tab)}
-                                className={`pb-2 px-2 text-sm font-medium transition-colors relative ${activeTab === tab ? 'text-blue-400' : 'text-zinc-500 hover:text-zinc-300'}`}
+                                className={`pb-2 px-2 text-sm font-medium transition-colors relative ${activeTab === tab ? 'text-indigo-400' : 'text-zinc-500 hover:text-zinc-300'}`}
                             >
                                 {tab.charAt(0).toUpperCase() + tab.slice(1)}
                                 {activeTab === tab && <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500" />}
@@ -2967,7 +2968,7 @@ const APIDashboard = () => {
 
                     <div className="flex-1 overflow-auto py-2">
                         {activeTab === 'query' && (
-                            <div className="h-full bg-black/20 rounded border border-zinc-800 p-4 font-mono text-sm group relative">
+                            <div className="h-full bg-zinc-950 rounded border border-zinc-800 p-4 font-mono text-sm group relative">
                                 <textarea
                                     value={query}
                                     onChange={(e) => setQuery(e.target.value)}
@@ -2984,7 +2985,7 @@ const APIDashboard = () => {
                             <div className="glass overflow-hidden rounded-lg">
                                 <table className="w-full text-sm">
                                     <thead>
-                                        <tr className="border-b border-zinc-800 bg-white/5">
+                                        <tr className="border-b border-zinc-800 bg-zinc-800">
                                             <th className="w-10 px-4 py-3"></th>
                                             <th className="text-left px-4 py-3 font-semibold text-zinc-400">Key</th>
                                             <th className="text-left px-4 py-3 font-semibold text-zinc-400">Value</th>
@@ -2993,7 +2994,7 @@ const APIDashboard = () => {
                                     </thead>
                                     <tbody className="divide-y divide-white/5 font-mono text-sm text-zinc-400">
                                         {headers.map((header, idx) => (
-                                            <tr key={idx} className="border-b border-zinc-800/50 hover:bg-white/5 transition-colors">
+                                            <tr key={idx} className="border-b border-zinc-800/50 hover:bg-zinc-800 transition-colors">
                                                 <td className="px-4 py-2">
                                                     <input
                                                         type="checkbox"
@@ -3003,7 +3004,7 @@ const APIDashboard = () => {
                                                             newHeaders[idx].active = !newHeaders[idx].active;
                                                             setHeaders(newHeaders);
                                                         }}
-                                                        className="w-4 h-4 rounded border-zinc-700 bg-zinc-800 text-blue-500 focus:ring-blue-500 cursor-pointer"
+                                                        className="w-4 h-4 rounded border-zinc-800 bg-zinc-800 text-indigo-400 focus:ring-blue-500 cursor-pointer"
                                                     />
                                                 </td>
                                                 <td className="px-4 py-2">
@@ -3046,7 +3047,7 @@ const APIDashboard = () => {
                                             <td colSpan={4} className="px-4 py-2">
                                                 <button
                                                     onClick={() => setHeaders([...headers, { active: true, key: '', value: '' }])}
-                                                    className="text-xs text-blue-400 hover:underline flex items-center gap-1"
+                                                    className="text-xs text-indigo-400 hover:underline flex items-center gap-1"
                                                 >
                                                     <Plus size={12} /> Add new header
                                                 </button>
@@ -3064,25 +3065,25 @@ const APIDashboard = () => {
                                     <div className="relative group/add">
                                         <button
                                             onClick={() => setShowEnvModal(true)}
-                                            className="p-1 hover:bg-zinc-800 rounded text-blue-400 transition-colors"
+                                            className="p-1 hover:bg-zinc-800 rounded text-indigo-400 transition-colors"
                                         >
                                             <Plus size={16} />
                                         </button>
-                                        <div className="absolute right-0 -top-10 px-2 py-1.5 rounded bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap z-[100] pointer-events-none shadow-2xl">
+                                        <div className="absolute right-0 -top-10 px-2 py-1.5 rounded bg-zinc-800 border border-zinc-800 text-xs text-zinc-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap z-[100] pointer-events-none shadow-2xl">
                                             Add New Environment
-                                            <div className="absolute -bottom-1.5 right-2 w-2.5 h-2.5 bg-zinc-800 border-r border-b border-zinc-700 rotate-45" />
+                                            <div className="absolute -bottom-1.5 right-2 w-2.5 h-2.5 bg-zinc-800 border-r border-b border-zinc-800 rotate-45" />
                                         </div>
                                     </div>
                                 </div>
                                 <div className="glass overflow-auto rounded-lg flex-1 min-h-[200px] relative">
                                     {isEnvLoading && (
                                         <div className="absolute inset-0 bg-background/50 backdrop-blur-[2px] z-20 flex items-center justify-center">
-                                            <Activity className="animate-spin text-blue-500" size={32} />
+                                            <Activity className="animate-spin text-indigo-400" size={32} />
                                         </div>
                                     )}
                                     <table className="w-full text-sm">
                                         <thead className="sticky top-0 bg-background/95 backdrop-blur z-10">
-                                            <tr className="border-b border-zinc-800 bg-white/5">
+                                            <tr className="border-b border-zinc-800 bg-zinc-800">
                                                 <th className="w-10 px-4 py-3"></th>
                                                 <th className="text-left px-4 py-3 font-semibold text-zinc-400">ID</th>
                                                 <th className="text-left px-4 py-3 font-semibold text-zinc-400">Environment</th>
@@ -3094,14 +3095,14 @@ const APIDashboard = () => {
                                         </thead>
                                         <tbody className="divide-y divide-white/5 font-mono text-sm text-zinc-400">
                                             {environments.map((env) => (
-                                                <tr key={env.id} className={`border-b border-zinc-800/50 hover:bg-white/5 transition-colors ${selectedEnvId === env.id ? 'bg-blue-600/5' : ''}`}>
+                                                <tr key={env.id} className={`border-b border-zinc-800/50 hover:bg-zinc-800 transition-colors ${selectedEnvId === env.id ? 'bg-indigo-500/5' : ''}`}>
                                                     <td className="px-4 py-2">
                                                         <input
                                                             type="radio"
                                                             name="env-selector"
                                                             checked={selectedEnvId === env.id}
                                                             onChange={() => handleEnvChange(env.id)}
-                                                            className="w-4 h-4 rounded-full border-zinc-700 bg-zinc-800 text-blue-500 focus:ring-blue-500 cursor-pointer"
+                                                            className="w-4 h-4 rounded-full border-zinc-800 bg-zinc-800 text-indigo-400 focus:ring-blue-500 cursor-pointer"
                                                         />
                                                     </td>
                                                     <td className="px-4 py-2 text-zinc-500 font-mono text-xs">••••••••</td>
@@ -3152,7 +3153,7 @@ const APIDashboard = () => {
                     <div className="flex-1 bg-zinc-950/50 rounded-lg border border-zinc-800 p-4 font-mono text-xs overflow-auto text-zinc-300">
                         {isLoading ? (
                             <div className="h-full flex items-center justify-center">
-                                <Activity className="animate-spin text-blue-500" size={32} />
+                                <Activity className="animate-spin text-indigo-400" size={32} />
                             </div>
                         ) : response ? (
                             <pre className="animate-in slide-in-from-top-2 duration-300">
@@ -3172,11 +3173,11 @@ const APIDashboard = () => {
             {/* New Environment Modal */}
             {showEnvModal && (
                 <div className="fixed inset-0 z-[60] flex items-center justify-center animate-in fade-in duration-300">
-                    <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setShowEnvModal(false)} />
-                    <div className="relative w-full max-w-md glass-darker p-8 border border-white/10 rounded-2xl shadow-2xl animate-in zoom-in-95 duration-200">
+                    <div className="absolute inset-0 bg-zinc-950 backdrop-blur-md" onClick={() => setShowEnvModal(false)} />
+                    <div className="relative w-full max-w-md glass-darker p-8 border border-zinc-800 rounded-2xl shadow-2xl animate-in zoom-in-95 duration-200">
                         <div className="flex items-center justify-between mb-6">
-                            <h3 className="text-xl font-bold text-white">New Environment</h3>
-                            <button onClick={() => setShowEnvModal(false)} className="text-zinc-500 hover:text-white"><Plus size={20} className="rotate-45" /></button>
+                            <h3 className="text-xl font-bold text-zinc-100">New Environment</h3>
+                            <button onClick={() => setShowEnvModal(false)} className="text-zinc-500 hover:text-zinc-100"><Plus size={20} className="rotate-45" /></button>
                         </div>
 
                         <div className="space-y-4">
@@ -3193,7 +3194,7 @@ const APIDashboard = () => {
                                         placeholder={field.placeholder}
                                         value={newEnvForm[field.key]}
                                         onChange={(e) => setNewEnvForm({ ...newEnvForm, [field.key]: e.target.value })}
-                                        className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2 text-sm text-zinc-200 focus:border-blue-500/50 outline-none transition-colors"
+                                        className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2 text-sm text-zinc-200 focus:border-indigo-500/50 outline-none transition-colors"
                                     />
                                 </div>
                             ))}
@@ -3216,22 +3217,22 @@ const APIDashboard = () => {
             {/* Delete Confirmation Modal */}
             {showDeleteModal && envToDelete && (
                 <div className="fixed inset-0 z-[60] flex items-center justify-center animate-in fade-in duration-300">
-                    <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setShowDeleteModal(false)} />
-                    <div className="relative w-full max-w-sm glass-darker p-8 border border-white/10 rounded-2xl shadow-2xl animate-in zoom-in-95 duration-200">
+                    <div className="absolute inset-0 bg-zinc-950 backdrop-blur-md" onClick={() => setShowDeleteModal(false)} />
+                    <div className="relative w-full max-w-sm glass-darker p-8 border border-zinc-800 rounded-2xl shadow-2xl animate-in zoom-in-95 duration-200">
                         <div className="flex flex-col items-center text-center space-y-4">
                             <div className="w-16 h-16 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500 mb-2">
                                 <AlertCircle size={32} />
                             </div>
-                            <h3 className="text-xl font-bold text-white">Delete Environment?</h3>
+                            <h3 className="text-xl font-bold text-zinc-100">Delete Environment?</h3>
                             <p className="text-zinc-400 text-sm">
-                                Are you sure you want to delete <span className="text-white font-bold">{envToDelete.name}</span>? This action cannot be undone.
+                                Are you sure you want to delete <span className="text-zinc-100 font-bold">{envToDelete.name}</span>? This action cannot be undone.
                             </p>
                         </div>
 
                         <div className="flex gap-3 mt-8">
                             <Button variant="secondary" className="flex-1 justify-center" onClick={() => setShowDeleteModal(false)}>Cancel</Button>
                             <Button
-                                className="flex-1 justify-center bg-rose-600 hover:bg-rose-700 text-white"
+                                className="flex-1 justify-center bg-rose-600 hover:bg-rose-700 text-zinc-100"
                                 onClick={confirmDelete}
                                 disabled={isEnvLoading}
                             >
@@ -3245,16 +3246,16 @@ const APIDashboard = () => {
             {/* Settings Panel (Overlay/Sidebar-like) */}
             {showConfig && (
                 <div className="fixed inset-0 z-50 flex justify-end animate-in fade-in duration-300">
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowConfig(false)} />
-                    <div className="relative w-96 glass-darker h-full p-8 border-l border-white/10 animate-in slide-in-from-right duration-300">
+                    <div className="absolute inset-0 bg-zinc-950 backdrop-blur-sm" onClick={() => setShowConfig(false)} />
+                    <div className="relative w-96 glass-darker h-full p-8 border-l border-zinc-800 animate-in slide-in-from-right duration-300">
                         <div className="flex items-center justify-between mb-8">
                             <h3 className="text-lg font-bold">Environment Settings</h3>
-                            <button onClick={() => setShowConfig(false)} className="text-zinc-500 hover:text-white"><Terminal size={18} /></button>
+                            <button onClick={() => setShowConfig(false)} className="text-zinc-500 hover:text-zinc-100"><Terminal size={18} /></button>
                         </div>
 
                         <div className="space-y-6">
-                            <div className="p-4 rounded-lg bg-blue-500/5 border border-blue-500/10">
-                                <p className="text-xs text-blue-400 leading-relaxed italic">
+                            <div className="p-4 rounded-lg bg-blue-500/5 border border-indigo-500/50">
+                                <p className="text-xs text-indigo-400 leading-relaxed italic">
                                     Tip: Use double curly braces like {"{{variableName}}"} to inject environment variables into your requests.
                                 </p>
                             </div>
@@ -3266,7 +3267,7 @@ const APIDashboard = () => {
                                         <div key={key} className="space-y-1">
                                             <span className="text-xs text-zinc-600 font-bold uppercase">{key}</span>
                                             <input
-                                                className="w-full bg-black/40 border border-zinc-800 rounded px-3 py-1.5 text-xs font-mono text-zinc-300"
+                                                className="w-full bg-zinc-950 border border-zinc-800 rounded px-3 py-1.5 text-xs font-mono text-zinc-300"
                                                 value={value}
                                                 type={key === 'apiKey' ? 'password' : 'text'}
                                                 onChange={(e) => setEnvVars({ ...envVars, [key]: e.target.value })}
@@ -3299,6 +3300,203 @@ const GraphQLRunnerPage = () => {
     const [variablesCode, setVariablesCode] = useState('{ }');
     const [responseJson, setResponseJson] = useState(null);
     const [isExecuting, setIsExecuting] = useState(false);
+
+    // Add Query Modal State
+    const [isAddQueryModalOpen, setIsAddQueryModalOpen] = useState(false);
+    const [schemaFields, setSchemaFields] = useState({ queries: [], mutations: [], typesByName: {} });
+    const [isSchemaLoading, setIsSchemaLoading] = useState(false);
+    const [addForm, setAddForm] = useState({ name: '', folder: '', typeQuery: 'query', orderId: 1, queryCode: '', variablesCode: '{ }' });
+    const [addModalTab, setAddModalTab] = useState('query');
+    const [addModalSearch, setAddModalSearch] = useState('');
+    const [addQueryResponse, setAddQueryResponse] = useState(null);
+    const [isAddQueryExecuting, setIsAddQueryExecuting] = useState(false);
+
+    const getNamedType = (type) => {
+        if (!type) return null;
+        if (type.name) return type;
+        if (type.ofType) return getNamedType(type.ofType);
+        return null;
+    };
+
+    const generateQueryString = (fieldName, isMutation, schemaContext) => {
+        const { typesByName, queryTypeName, mutationTypeName } = schemaContext;
+        const rootTypeName = isMutation ? mutationTypeName : queryTypeName;
+        const rootType = typesByName[rootTypeName];
+        if (!rootType) return { queryCode: '', variablesCode: '{ }' };
+
+        const field = rootType.fields?.find(f => f.name === fieldName);
+        if (!field) return { queryCode: '', variablesCode: '{ }' };
+
+        let queryStr = isMutation ? 'mutation ' : 'query ';
+        let argsStr = '';
+        let varsStr = '';
+        let variablesObj = {};
+
+        if (field.args && field.args.length > 0) {
+            const argsDefs = field.args.map(arg => {
+                const buildTypeStr = (t) => {
+                    if (!t) return 'String';
+                    if (t.kind === 'NON_NULL') return buildTypeStr(t.ofType) + '!';
+                    if (t.kind === 'LIST') return '[' + buildTypeStr(t.ofType) + ']';
+                    return t.name || 'String';
+                };
+                const tStr = buildTypeStr(arg.type);
+                variablesObj[arg.name] = "";
+                return `$${arg.name}: ${tStr}`;
+            });
+            argsStr = '(' + argsDefs.join(', ') + ')';
+
+            const fieldArgs = field.args.map(arg => `${arg.name}: $${arg.name}`);
+            varsStr = '(' + fieldArgs.join(', ') + ')';
+        }
+
+        queryStr += `My${fieldName.charAt(0).toUpperCase() + fieldName.slice(1)}${argsStr} {\n`;
+        queryStr += `  ${fieldName}${varsStr}`;
+
+        const returnType = getNamedType(field.type);
+        if (returnType && (returnType.kind === 'OBJECT' || returnType.kind === 'INTERFACE')) {
+            queryStr += ' {\n';
+            const tDef = typesByName[returnType.name];
+            if (tDef && tDef.fields) {
+                const hasItems = tDef.fields.some(f => f.name === 'items');
+                if (hasItems) {
+                    const countField = tDef.fields.some(f => f.name === 'count');
+                    if (countField) queryStr += `    count\n`;
+
+                    queryStr += `    items {\n`;
+                    const itemsField = tDef.fields.find(f => f.name === 'items');
+                    const itemsType = getNamedType(itemsField?.type);
+                    const itemsDef = typesByName[itemsType?.name];
+                    if (itemsDef && itemsDef.fields) {
+                        itemsDef.fields.forEach(f => {
+                            const fType = getNamedType(f.type);
+                            if (fType && (fType.kind === 'SCALAR' || fType.kind === 'ENUM')) {
+                                queryStr += `      ${f.name}\n`;
+                            }
+                        });
+                    }
+                    queryStr += `    }\n`;
+                } else {
+                    tDef.fields.forEach(f => {
+                        const fType = getNamedType(f.type);
+                        if (fType && (fType.kind === 'SCALAR' || fType.kind === 'ENUM')) {
+                            queryStr += `    ${f.name}\n`;
+                        }
+                    });
+                }
+            }
+            queryStr += '  }\n';
+        } else {
+            queryStr += '\n';
+        }
+        queryStr += '}';
+
+        return { queryCode: queryStr, variablesCode: JSON.stringify(variablesObj, null, 2) };
+    };
+
+    const fetchSchema = async () => {
+        setIsSchemaLoading(true);
+        try {
+            const dbApiUrl = import.meta.env.VITE_DB_API_URL;
+            const res = await fetch(dbApiUrl, {
+                method: 'POST',
+                headers: {
+                    ...getDbHeaders(),
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    query: `
+                        query IntrospectionQuery {
+                            __schema {
+                                queryType { name }
+                                mutationType { name }
+                                types {
+                                    name
+                                    kind
+                                    fields {
+                                        name
+                                        description
+                                        args {
+                                            name
+                                            type {
+                                                name
+                                                kind
+                                                ofType { name kind ofType { name kind ofType { name kind } } }
+                                            }
+                                        }
+                                        type {
+                                            name
+                                            kind
+                                            ofType { name kind ofType { name kind ofType { name kind } } }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    `
+                })
+            });
+            const { data } = await res.json();
+            if (data && data.__schema) {
+                const queryTypeName = data.__schema.queryType?.name || 'Query';
+                const mutationTypeName = data.__schema.mutationType?.name || 'Mutation';
+
+                const typesByName = {};
+                data.__schema.types?.forEach(t => { typesByName[t.name] = t; });
+
+                const queryTypeObj = typesByName[queryTypeName] || {};
+                const mutationTypeObj = typesByName[mutationTypeName] || {};
+
+                setSchemaFields({
+                    queries: queryTypeObj.fields || [],
+                    mutations: mutationTypeObj.fields || [],
+                    typesByName,
+                    queryTypeName,
+                    mutationTypeName
+                });
+            }
+        } catch (error) {
+            console.error("Error fetching schema:", error);
+        } finally {
+            setIsSchemaLoading(false);
+        }
+    };
+
+    const handleTestAddQuery = async () => {
+        setIsAddQueryExecuting(true);
+        setAddQueryResponse(null);
+        try {
+            const dbApiUrl = import.meta.env.VITE_DB_API_URL;
+            let variables = {};
+            try {
+                if (addForm.variablesCode) variables = JSON.parse(addForm.variablesCode);
+            } catch (e) {
+                console.error("Invalid variables JSON mapping:", e);
+                setAddQueryResponse({ error: "Invalid variables JSON" });
+                return;
+            }
+
+            const res = await fetch(dbApiUrl, {
+                method: 'POST',
+                headers: {
+                    ...getDbHeaders(),
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    query: addForm.queryCode,
+                    variables: variables
+                })
+            });
+            const data = await res.json();
+            setAddQueryResponse(data);
+        } catch (error) {
+            console.error("Error executing query:", error);
+            setAddQueryResponse({ error: error.message });
+        } finally {
+            setIsAddQueryExecuting(false);
+        }
+    };
+
 
     // Testing Engine State
     const [testCode, setTestCode] = useState(`pm.test("Status is 200", function () {
@@ -3422,6 +3620,7 @@ const GraphQLRunnerPage = () => {
 
     // Save Modal State
     const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
+    const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
     const [saveForm, setSaveForm] = useState({ name: '', folder: '', orderId: 1, typeQuery: 'query' });
 
     // Batch Runner State
@@ -3587,6 +3786,7 @@ const GraphQLRunnerPage = () => {
     const handleRun = async () => {
         setIsExecuting(true);
         setResponseJson(null);
+        setActiveResultTab('response');
         try {
             const dbApiUrl = import.meta.env.VITE_DB_API_URL;
             if (!dbApiUrl) throw new Error("VITE_DB_API_URL is not defined in .env");
@@ -3616,7 +3816,6 @@ const GraphQLRunnerPage = () => {
             // Execute Tests
             if (testCode.trim()) {
                 runTestingEngine(data, testCode);
-                setActiveResultTab('test_results');
             }
         } catch (error) {
             setResponseJson({
@@ -3634,11 +3833,13 @@ const GraphQLRunnerPage = () => {
         setIsExecuting(true);
         try {
             const dbApiUrl = import.meta.env.VITE_DB_API_URL;
-            let variables = {};
+            let variablesStr = "{}";
             try {
-                variables = JSON.parse(variablesCode || '{}');
+                const parsed = JSON.parse(variablesCode || '{}');
+                variablesStr = JSON.stringify(parsed);
             } catch (e) {
                 console.error("Invalid variables JSON for save:", e);
+                variablesStr = variablesCode || '{}';
             }
 
             const res = await fetch(dbApiUrl, {
@@ -3665,7 +3866,7 @@ const GraphQLRunnerPage = () => {
                             nameQuery: saveForm.name,
                             orderId: parseInt(saveForm.orderId) || 1,
                             query: queryCode,
-                            variables: variables,
+                            variables: variablesStr,
                             typeQuery: saveForm.typeQuery,
                             tests: testCode
                         }
@@ -3684,6 +3885,72 @@ const GraphQLRunnerPage = () => {
         } catch (error) {
             console.error("Error saving query:", error);
             alert("Error saving query: " + error.message);
+        } finally {
+            setIsExecuting(false);
+        }
+    };
+
+    const handleUpdate = async () => {
+        if (!activeQuery || !saveForm.name || !saveForm.folder) return;
+
+        const isConfirmed = window.confirm("¿Está seguro de actualizar el actual query?");
+        if (!isConfirmed) return;
+
+        setIsExecuting(true);
+        try {
+            const dbApiUrl = import.meta.env.VITE_DB_API_URL;
+            let variablesStr = "{}";
+            try {
+                const parsed = JSON.parse(variablesCode || '{}');
+                variablesStr = JSON.stringify(parsed);
+            } catch (e) {
+                console.error("Invalid variables JSON for update:", e);
+                variablesStr = variablesCode || '{}';
+            }
+
+            const res = await fetch(dbApiUrl, {
+                method: 'POST',
+                headers: {
+                    ...getDbHeaders(),
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    query: `
+                        mutation updateQueries($id: String!, $input: QueriesUpdateInput!) {
+                          updateQueries(id: $id, input: $input) {
+                            id
+                            nameFolder
+                            nameQuery
+                            orderId
+                          }
+                        }
+                    `,
+                    variables: {
+                        id: activeQuery.id,
+                        input: {
+                            nameFolder: saveForm.folder,
+                            nameQuery: saveForm.name,
+                            orderId: parseInt(saveForm.orderId) || 1,
+                            query: queryCode,
+                            variables: variablesStr,
+                            typeQuery: saveForm.typeQuery,
+                            tests: testCode
+                        }
+                    }
+                })
+            });
+
+            const data = await res.json();
+            if (data.errors) {
+                throw new Error(data.errors[0].message);
+            }
+
+            setIsUpdateModalOpen(false);
+            setSaveForm({ name: '', folder: '', orderId: 1, typeQuery: 'query' });
+            fetchExplorerData();
+        } catch (error) {
+            console.error("Error updating query:", error);
+            alert("Error updating query: " + error.message);
         } finally {
             setIsExecuting(false);
         }
@@ -3802,26 +4069,26 @@ const GraphQLRunnerPage = () => {
     return (
         <div className="flex flex-col h-[calc(100vh-6rem)] animate-in fade-in duration-500 overflow-hidden pb-8">
             <div className="space-y-1 mb-6">
-                <h2 className="text-3xl font-bold tracking-tight text-white">GraphQL Runner</h2>
+                <h2 className="text-3xl font-bold tracking-tight text-zinc-100">GraphQL Runner</h2>
                 <p className="text-zinc-500 text-sm">Execute and manage your GraphQL queries with real-time feedback.</p>
             </div>
             {/* Tabs Header */}
             <div className="flex items-center justify-between mb-4 shrink-0 px-1">
-                <div className="flex gap-1 bg-zinc-900/50 p-1.5 rounded-xl border border-zinc-800">
+                <div className="flex gap-1 bg-zinc-900 p-1.5 rounded-xl border border-zinc-800">
                     <button
                         onClick={() => setActiveTab('individual')}
-                        className={`px-6 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === 'individual' ? 'bg-blue-600 text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}
+                        className={`px-6 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === 'individual' ? 'bg-indigo-500 text-zinc-100 shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}
                     >
                         Individual Execution
                     </button>
                     <button
                         onClick={() => setActiveTab('batch')}
-                        className={`px-6 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === 'batch' ? 'bg-blue-600 text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}
+                        className={`px-6 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === 'batch' ? 'bg-indigo-500 text-zinc-100 shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}
                     >
                         Batch Runner
                     </button>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-zinc-500 bg-zinc-900/30 px-3 py-1.5 rounded-lg border border-white/5">
+                <div className="flex items-center gap-2 text-xs text-zinc-500 bg-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-800">
                     <Clock size={12} /> Last sync: {new Date().toLocaleTimeString()}
                 </div>
             </div>
@@ -3829,10 +4096,13 @@ const GraphQLRunnerPage = () => {
             {activeTab === 'individual' ? (
                 <div className="grid grid-cols-[280px_1fr_400px] gap-4 flex-1 min-h-0">
                     {/* Explorer Column */}
-                    <div className="glass-darker border border-white/5 rounded-2xl p-4 flex flex-col gap-4 overflow-hidden">
+                    <div className="glass-darker border border-zinc-800 rounded-2xl p-4 flex flex-col gap-4 overflow-hidden">
                         <div className="flex items-center justify-between">
                             <span className="text-[10px] uppercase font-black tracking-widest text-zinc-500">Explorer</span>
-                            <Plus size={14} className="text-zinc-600 cursor-pointer hover:text-white" />
+                            <Plus size={14} className="text-zinc-600 cursor-pointer hover:text-zinc-100" onClick={() => {
+                                setIsAddQueryModalOpen(true);
+                                fetchSchema();
+                            }} />
                         </div>
                         <div className="overflow-auto pr-2 space-y-1 custom-scrollbar flex-1">
                             {isExplorerLoading ? (
@@ -3847,7 +4117,7 @@ const GraphQLRunnerPage = () => {
                                 explorer.map(folder => (
                                     <div key={folder.id} className="space-y-1">
                                         <button
-                                            className="flex items-center gap-2 w-full p-1.5 hover:bg-white/5 rounded-lg text-zinc-400 group transition-colors"
+                                            className="flex items-center gap-2 w-full p-1.5 hover:bg-zinc-800 rounded-lg text-zinc-400 group transition-colors"
                                             onClick={() => {
                                                 const newSet = new Set(expandedFolders.current);
                                                 if (newSet.has(folder.id)) newSet.delete(folder.id);
@@ -3858,19 +4128,19 @@ const GraphQLRunnerPage = () => {
                                             }}
                                         >
                                             <ChevronDown size={14} className={expandedFolders.current.has(folder.id) ? '' : '-rotate-90'} />
-                                            <Folder size={14} className="text-blue-500/70" />
+                                            <Folder size={14} className="text-indigo-400/70" />
                                             <span className="text-xs font-medium group-hover:text-zinc-200">{folder.name}</span>
                                         </button>
                                         {expandedFolders.current.has(folder.id) && (
-                                            <div className="ml-6 space-y-0.5 border-l border-white/5 pl-2">
+                                            <div className="ml-6 space-y-0.5 border-l border-zinc-800 pl-2">
                                                 {folder.children.map(query => (
                                                     <button
                                                         key={query.id}
                                                         onClick={() => handleLoadQuery(query)}
-                                                        className={`flex items-center gap-2 w-full p-2 rounded-lg text-left transition-all ${activeQuery?.id === query.id ? 'bg-zinc-800/80 border border-white/10' : 'text-zinc-500 hover:bg-white/5 hover:text-zinc-300 border border-transparent'}`}
+                                                        className={`flex items-center gap-2 w-full p-2 rounded-lg text-left transition-all ${activeQuery?.id === query.id ? 'bg-zinc-800 border border-zinc-800' : 'text-zinc-500 hover:bg-zinc-800 hover:text-zinc-300 border border-transparent'}`}
                                                     >
-                                                        <FileText size={12} className={query.typeQuery === 'Mutation' ? 'text-amber-400/90' : 'text-blue-400/90'} />
-                                                        <span className={`text-[11px] truncate font-medium ${activeQuery?.id === query.id ? 'text-white' : query.typeQuery === 'Mutation' ? 'text-amber-200/60' : 'text-blue-200/60'}`}>
+                                                        <FileText size={12} className={query.typeQuery === 'Mutation' ? 'text-violet-500/90' : 'text-indigo-400/90'} />
+                                                        <span className={`text-[11px] truncate font-medium ${activeQuery?.id === query.id ? 'text-zinc-100' : query.typeQuery === 'Mutation' ? 'text-amber-200/60' : 'text-blue-200/60'}`}>
                                                             {query.name}
                                                         </span>
                                                     </button>
@@ -3884,12 +4154,12 @@ const GraphQLRunnerPage = () => {
                     </div>
 
                     {/* Editor Column */}
-                    <div className="flex flex-col gap-0 min-h-0 bg-zinc-900/20 rounded-2xl border border-white/5 overflow-hidden">
+                    <div className="flex flex-col gap-0 min-h-0 bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden">
                         <div
                             className="flex flex-col overflow-hidden"
                             style={{ height: editorHeight }}
                         >
-                            <div className="p-3 border-b border-white/5 bg-white/5 flex items-center justify-between shrink-0">
+                            <div className="p-3 border-b border-zinc-800 bg-zinc-800 flex items-center justify-between shrink-0">
                                 <span className="text-[10px] uppercase font-black tracking-widest text-zinc-500 flex items-center gap-2 italic">
                                     <Terminal size={12} /> Query Editor
                                 </span>
@@ -3899,21 +4169,45 @@ const GraphQLRunnerPage = () => {
                                             setQueryCode('');
                                             setActiveQuery(null);
                                         }}
-                                        className="p-1.5 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-rose-400 transition-colors"
+                                        className="p-1.5 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-rose-400 transition-colors"
                                         title="Clear Editor"
                                     >
                                         <Trash2 size={16} />
                                     </button>
                                     <button
-                                        onClick={() => setIsSaveModalOpen(true)}
-                                        className="p-1.5 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-white transition-colors"
+                                        onClick={() => {
+                                            setSaveForm({ name: '', folder: '', orderId: 1, typeQuery: 'query' });
+                                            setIsSaveModalOpen(true);
+                                        }}
+                                        className="p-1.5 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-indigo-400 transition-colors"
+                                        title="Save New Query"
+                                    >
+                                        <Plus size={16} />
+                                    </button>
+                                    <button
+                                        onClick={() => {
+                                            if (activeQuery) {
+                                                setSaveForm({
+                                                    name: activeQuery.name,
+                                                    folder: explorer.find(f => f.children.some(c => c.id === activeQuery.id))?.name || '',
+                                                    orderId: activeQuery.orderId || 1,
+                                                    typeQuery: activeQuery.typeQuery || 'query'
+                                                });
+                                                setIsUpdateModalOpen(true);
+                                            } else {
+                                                setSaveForm({ name: '', folder: '', orderId: 1, typeQuery: 'query' });
+                                                setIsSaveModalOpen(true);
+                                            }
+                                        }}
+                                        className="p-1.5 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-emerald-400 transition-colors"
+                                        title="Update Query"
                                     >
                                         <SaveIcon size={16} />
                                     </button>
                                     <button
                                         onClick={handleRun}
                                         disabled={isExecuting}
-                                        className="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1 rounded-lg text-xs font-bold flex items-center gap-2 shadow-lg shadow-emerald-600/20 disabled:opacity-50"
+                                        className="bg-emerald-600 hover:bg-emerald-500 text-zinc-100 px-4 py-1 rounded-lg text-xs font-bold flex items-center gap-2 shadow-lg shadow-emerald-600/20 disabled:opacity-50"
                                     >
                                         {isExecuting ? <Loader2 size={14} className="animate-spin" /> : <PlayIcon size={14} fill="currentColor" />}
                                         Run
@@ -3930,14 +4224,14 @@ const GraphQLRunnerPage = () => {
 
                         {/* Resize Splitter */}
                         <div
-                            className={`h-1.5 bg-zinc-800/50 hover:bg-blue-500/50 cursor-row-resize transition-colors items-center justify-center group ${isResizing ? 'bg-blue-500/50' : ''}`}
+                            className={`h-1.5 bg-zinc-800 hover:bg-indigo-400/50 cursor-row-resize transition-colors items-center justify-center group ${isResizing ? 'bg-blue-500/50' : ''}`}
                             onMouseDown={() => setIsResizing(true)}
                         >
-                            <div className="w-8 h-0.5 bg-zinc-700 group-hover:bg-blue-400 rounded-full transition-colors" />
+                            <div className="w-8 h-0.5 bg-zinc-800 group-hover:bg-blue-400 rounded-full transition-colors" />
                         </div>
 
                         <div className="flex-1 flex flex-col overflow-hidden">
-                            <div className="p-2 border-b border-white/5 bg-white/5 shrink-0 flex items-center gap-4">
+                            <div className="p-2 border-b border-zinc-800 bg-zinc-800 shrink-0 flex items-center gap-4">
                                 <button
                                     onClick={() => setActiveEditorTab('variables')}
                                     className={`text-[10px] uppercase font-black tracking-widest ml-2 transition-colors ${activeEditorTab === 'variables' ? 'text-zinc-200' : 'text-zinc-600 hover:text-zinc-400'}`}
@@ -3954,7 +4248,7 @@ const GraphQLRunnerPage = () => {
                                 {activeEditorTab === 'variables' ? (
                                     <button
                                         onClick={() => setVariablesCode('{ }')}
-                                        className="p-1.5 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-rose-400 transition-colors mr-1"
+                                        className="p-1.5 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-rose-400 transition-colors mr-1"
                                         title="Clear Variables"
                                     >
                                         <Trash2 size={14} />
@@ -3962,7 +4256,7 @@ const GraphQLRunnerPage = () => {
                                 ) : (
                                     <button
                                         onClick={() => setTestCode('')}
-                                        className="p-1.5 hover:bg-white/10 rounded-lg text-zinc-400 hover:text-rose-400 transition-colors mr-1"
+                                        className="p-1.5 hover:bg-zinc-800 rounded-lg text-zinc-400 hover:text-rose-400 transition-colors mr-1"
                                         title="Clear Tests"
                                     >
                                         <Trash2 size={14} />
@@ -3991,8 +4285,8 @@ test("Status is 200", () => {
                     </div>
 
                     {/* Response Column */}
-                    <div className="glass-darker border border-white/5 rounded-2xl flex flex-col overflow-hidden">
-                        <div className="p-3 border-b border-white/5 bg-emerald-500/5 flex items-center gap-4">
+                    <div className="glass-darker border border-zinc-800 rounded-2xl flex flex-col overflow-hidden">
+                        <div className="p-3 border-b border-zinc-800 bg-emerald-500/5 flex items-center gap-4">
                             <button
                                 onClick={() => setActiveResultTab('response')}
                                 className={`text-[10px] uppercase font-black tracking-widest transition-colors ${activeResultTab === 'response' ? 'text-emerald-500' : 'text-zinc-600 hover:text-zinc-400'}`}
@@ -4051,7 +4345,7 @@ test("Status is 200", () => {
                                                     </div>
                                                 )}
                                                 <div className="min-w-0 flex-1">
-                                                    <div className={`text-xs font-bold leading-none ${res.status === 'pass' ? 'text-emerald-400' : res.status === 'error' ? 'text-amber-400' : 'text-rose-400'
+                                                    <div className={`text-xs font-bold leading-none ${res.status === 'pass' ? 'text-emerald-400' : res.status === 'error' ? 'text-violet-500' : 'text-rose-400'
                                                         }`}>
                                                         {res.name}
                                                     </div>
@@ -4075,11 +4369,11 @@ test("Status is 200", () => {
             ) : (
                 /* Batch Runner View */
                 <div className="flex gap-4 flex-1 min-h-0">
-                    <div className="w-[300px] glass-darker border border-white/5 rounded-2xl p-4 flex flex-col gap-4 overflow-hidden">
+                    <div className="w-[300px] glass-darker border border-zinc-800 rounded-2xl p-4 flex flex-col gap-4 overflow-hidden">
                         <div className="flex items-center justify-between">
                             <span className="text-[10px] uppercase font-black tracking-widest text-zinc-500">Collection</span>
                             <div className="flex items-center gap-2">
-                                <button className="text-[10px] font-bold text-blue-400 hover:underline" onClick={() => {
+                                <button className="text-[10px] font-bold text-indigo-400 hover:underline" onClick={() => {
                                     const allIds = explorer.flatMap(f => f.children.map(q => q.id));
                                     setSelectedItems(new Set(allIds));
                                 }}>All</button>
@@ -4090,17 +4384,17 @@ test("Status is 200", () => {
                         <div className="overflow-auto space-y-1">
                             {explorer.map(folder => (
                                 <div key={folder.id} className="space-y-1">
-                                    <div className="flex items-center gap-2 p-1.5 text-zinc-400 group/folder hover:bg-white/5 rounded-lg transition-all cursor-pointer" onClick={() => toggleFolderExpansion(folder.id)}>
+                                    <div className="flex items-center gap-2 p-1.5 text-zinc-400 group/folder hover:bg-zinc-800 rounded-lg transition-all cursor-pointer" onClick={() => toggleFolderExpansion(folder.id)}>
                                         <div className={`transition-transform duration-200 ${!expandedFoldersState.has(folder.id) ? '-rotate-90' : ''}`}>
                                             <ChevronDown size={14} className="text-zinc-600" />
                                         </div>
-                                        <Folder size={14} className="text-blue-500/70" />
+                                        <Folder size={14} className="text-indigo-400/70" />
                                         <div
                                             className={`w-4 h-4 rounded border transition-colors flex items-center justify-center cursor-pointer ${folder.children.every(q => selectedItems.has(q.id))
-                                                ? 'bg-blue-600 border-blue-600'
+                                                ? 'bg-indigo-500 border-blue-600'
                                                 : folder.children.some(q => selectedItems.has(q.id))
-                                                    ? 'border-blue-500 bg-blue-500/20'
-                                                    : 'border-zinc-700'
+                                                    ? 'border-indigo-500 bg-blue-500/20'
+                                                    : 'border-zinc-800'
                                                 }`}
                                             onClick={(e) => {
                                                 e.stopPropagation();
@@ -4108,7 +4402,7 @@ test("Status is 200", () => {
                                             }}
                                         >
                                             {folder.children.every(q => selectedItems.has(q.id)) ? (
-                                                <Check size={10} className="text-white" />
+                                                <Check size={10} className="text-zinc-100" />
                                             ) : folder.children.some(q => selectedItems.has(q.id)) ? (
                                                 <div className="w-1.5 h-0.5 bg-blue-400 rounded-full" />
                                             ) : null}
@@ -4120,13 +4414,13 @@ test("Status is 200", () => {
                                             {folder.children.map(query => (
                                                 <div
                                                     key={query.id}
-                                                    className="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-white/5 transition-all cursor-pointer group"
+                                                    className="flex items-center gap-3 w-full p-2 rounded-lg hover:bg-zinc-800 transition-all cursor-pointer group"
                                                     onClick={() => toggleSelection(query.id)}
                                                 >
-                                                    <div className={`w-4 h-4 rounded border transition-colors flex items-center justify-center ${selectedItems.has(query.id) ? 'bg-blue-600 border-blue-600' : 'border-zinc-700'}`}>
-                                                        {selectedItems.has(query.id) && <Check size={10} className="text-white" />}
+                                                    <div className={`w-4 h-4 rounded border transition-colors flex items-center justify-center ${selectedItems.has(query.id) ? 'bg-indigo-500 border-blue-600' : 'border-zinc-800'}`}>
+                                                        {selectedItems.has(query.id) && <Check size={10} className="text-zinc-100" />}
                                                     </div>
-                                                    <span className={`text-[11px] font-medium transition-colors ${selectedItems.has(query.id) ? 'text-blue-400' : 'text-zinc-500 group-hover:text-zinc-300'}`}>{query.name}</span>
+                                                    <span className={`text-[11px] font-medium transition-colors ${selectedItems.has(query.id) ? 'text-indigo-400' : 'text-zinc-500 group-hover:text-zinc-300'}`}>{query.name}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -4136,24 +4430,24 @@ test("Status is 200", () => {
                         </div>
                     </div>
 
-                    <div className="flex-1 glass-darker border border-white/5 rounded-2xl p-6 flex flex-col gap-6 overflow-hidden">
+                    <div className="flex-1 glass-darker border border-zinc-800 rounded-2xl p-6 flex flex-col gap-6 overflow-hidden">
                         <div className="flex items-center justify-between">
                             <div>
-                                <h3 className="text-xl font-bold text-white">Execution Queue</h3>
+                                <h3 className="text-xl font-bold text-zinc-100">Execution Queue</h3>
                                 <p className="text-xs text-zinc-500">{selectedItems.size} queries ready for batch processing</p>
                             </div>
                             <Button
                                 onClick={runBatch}
                                 disabled={selectedItems.size === 0 || isBatchRunning}
-                                className="h-12 px-10 rounded-xl bg-blue-600 hover:bg-blue-500 shadow-2xl shadow-blue-600/20 disabled:opacity-30"
+                                className="h-12 px-10 rounded-xl bg-indigo-500 hover:bg-indigo-400 shadow-2xl shadow-blue-600/20 disabled:opacity-30"
                             >
                                 {isBatchRunning ? <Loader2 size={18} className="animate-spin" /> : 'Execute Selected'}
                             </Button>
                         </div>
 
-                        <div className="flex-1 overflow-auto bg-black/40 rounded-xl border border-white/5">
+                        <div className="flex-1 overflow-auto bg-zinc-950 rounded-xl border border-zinc-800">
                             <table className="w-full text-left text-xs">
-                                <thead className="sticky top-0 bg-zinc-900 border-b border-white/5 text-zinc-500 uppercase font-black tracking-widest text-[9px]">
+                                <thead className="sticky top-0 bg-zinc-900 border-b border-zinc-800 text-zinc-500 uppercase font-black tracking-widest text-[9px]">
                                     <tr>
                                         <th className="p-4">Query Name</th>
                                         <th className="p-4">Status</th>
@@ -4169,7 +4463,7 @@ test("Status is 200", () => {
                                         </tr>
                                     ) : (
                                         batchResults.map((res) => (
-                                            <tr key={res.id} className="hover:bg-white/5 transition-colors group">
+                                            <tr key={res.id} className="hover:bg-zinc-800 transition-colors group">
                                                 <td className="p-4 font-medium text-zinc-300">{res.name}</td>
                                                 <td className="p-4">
                                                     {res.status === 'pending' ? (
@@ -4191,7 +4485,7 @@ test("Status is 200", () => {
                                                 </td>
                                                 <td className="p-4">
                                                     {res.testStats && (
-                                                        <div className={`flex items-center gap-2 font-bold bg-white/5 w-fit px-3 py-1 rounded-full border ${res.testStats.total === 0 || res.testStats.passed === res.testStats.total
+                                                        <div className={`flex items-center gap-2 font-bold bg-zinc-800 w-fit px-3 py-1 rounded-full border ${res.testStats.total === 0 || res.testStats.passed === res.testStats.total
                                                             ? 'text-emerald-500 border-emerald-500/20'
                                                             : 'text-rose-500 border-rose-500/20'
                                                             }`}>
@@ -4215,10 +4509,10 @@ test("Status is 200", () => {
             {/* Save Modal */}
             {isSaveModalOpen && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center animate-in fade-in duration-300 p-4">
-                    <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={() => setIsSaveModalOpen(false)} />
-                    <div className="relative w-full max-w-md glass-darker border border-white/10 rounded-2xl shadow-2xl p-8 space-y-6 animate-in zoom-in-95 duration-200">
+                    <div className="absolute inset-0 bg-zinc-950/40 backdrop-blur-sm" onClick={() => setIsSaveModalOpen(false)} />
+                    <div className="relative w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl shadow-black/50 p-8 space-y-6 animate-in zoom-in-95 duration-200">
                         <div className="space-y-2">
-                            <h3 className="text-xl font-bold flex items-center gap-2 text-blue-400">
+                            <h3 className="text-xl font-bold flex items-center gap-2 text-indigo-400">
                                 <SaveIcon size={20} /> Save New Query
                             </h3>
                             <p className="text-xs text-zinc-500 leading-relaxed italic">Your query will be added to the selected folder in the explorer.</p>
@@ -4228,7 +4522,7 @@ test("Status is 200", () => {
                             <div className="space-y-1.5">
                                 <label className="text-[10px] uppercase font-black tracking-widest text-zinc-600 ml-1">Query Name</label>
                                 <input
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-blue-500/50 outline-none transition-all"
+                                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:border-indigo-500/50 outline-none transition-all"
                                     placeholder="e.g., Fetch All Users"
                                     value={saveForm.name}
                                     onChange={(e) => setSaveForm({ ...saveForm, name: e.target.value })}
@@ -4238,7 +4532,7 @@ test("Status is 200", () => {
                                 <div className="flex-1 space-y-1.5">
                                     <label className="text-[10px] uppercase font-black tracking-widest text-zinc-600 ml-1">Type</label>
                                     <select
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-blue-500/50 outline-none transition-all appearance-none cursor-pointer"
+                                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:border-indigo-500/50 outline-none transition-all appearance-none cursor-pointer"
                                         value={saveForm.typeQuery}
                                         onChange={(e) => setSaveForm({ ...saveForm, typeQuery: e.target.value })}
                                     >
@@ -4250,7 +4544,7 @@ test("Status is 200", () => {
                                     <label className="text-[10px] uppercase font-black tracking-widest text-zinc-600 ml-1">Order ID</label>
                                     <input
                                         type="number"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-blue-500/50 outline-none transition-all"
+                                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:border-indigo-500/50 outline-none transition-all"
                                         placeholder="1"
                                         value={saveForm.orderId}
                                         onChange={(e) => setSaveForm({ ...saveForm, orderId: e.target.value })}
@@ -4260,7 +4554,7 @@ test("Status is 200", () => {
                             <div className="space-y-1.5">
                                 <label className="text-[10px] uppercase font-black tracking-widest text-zinc-600 ml-1">Folder / Category</label>
                                 <input
-                                    className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-blue-500/50 outline-none transition-all"
+                                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:border-indigo-500/50 outline-none transition-all"
                                     placeholder="Select or type new..."
                                     list="folders"
                                     value={saveForm.folder}
@@ -4276,7 +4570,148 @@ test("Status is 200", () => {
 
                         <div className="flex gap-3 pt-2">
                             <Button variant="secondary" className="flex-1 justify-center py-3" onClick={() => setIsSaveModalOpen(false)}>Cancel</Button>
-                            <Button className="flex-1 justify-center py-3 bg-blue-600 hover:bg-blue-500 shadow-xl shadow-blue-500/20" onClick={handleSave}>Save Query</Button>
+                            <Button className="flex-1 justify-center py-3 bg-indigo-500 hover:bg-indigo-400 shadow-xl shadow-indigo-500/20" onClick={handleSave}>Save Query</Button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Update Modal */}
+            {isUpdateModalOpen && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center animate-in fade-in duration-300 p-4">
+                    <div className="absolute inset-0 bg-zinc-950/40 backdrop-blur-sm" onClick={() => setIsUpdateModalOpen(false)} />
+                    <div className="relative w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl shadow-black/50 p-8 space-y-6 animate-in zoom-in-95 duration-200">
+                        <div className="space-y-2">
+                            <h3 className="text-xl font-bold flex items-center gap-2 text-emerald-400">
+                                <SaveIcon size={20} /> Update Query
+                            </h3>
+                            <p className="text-xs text-zinc-500 leading-relaxed italic">Changes will be overwritten for the existing query.</p>
+                        </div>
+
+                        <div className="space-y-4">
+                            <div className="space-y-1.5">
+                                <label className="text-[10px] uppercase font-black tracking-widest text-zinc-600 ml-1">Query Name</label>
+                                <input
+                                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:border-indigo-500/50 outline-none transition-all"
+                                    placeholder="e.g., Fetch All Users"
+                                    value={saveForm.name}
+                                    onChange={(e) => setSaveForm({ ...saveForm, name: e.target.value })}
+                                />
+                            </div>
+                            <div className="flex gap-4">
+                                <div className="flex-1 space-y-1.5">
+                                    <label className="text-[10px] uppercase font-black tracking-widest text-zinc-600 ml-1">Type</label>
+                                    <select
+                                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:border-indigo-500/50 outline-none transition-all appearance-none cursor-pointer"
+                                        value={saveForm.typeQuery}
+                                        onChange={(e) => setSaveForm({ ...saveForm, typeQuery: e.target.value })}
+                                    >
+                                        <option value="query">Query</option>
+                                        <option value="mutation">Mutation</option>
+                                    </select>
+                                </div>
+                                <div className="flex-1 space-y-1.5">
+                                    <label className="text-[10px] uppercase font-black tracking-widest text-zinc-600 ml-1">Order ID</label>
+                                    <input
+                                        type="number"
+                                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:border-indigo-500/50 outline-none transition-all"
+                                        placeholder="1"
+                                        value={saveForm.orderId}
+                                        onChange={(e) => setSaveForm({ ...saveForm, orderId: e.target.value })}
+                                    />
+                                </div>
+                            </div>
+                            <div className="space-y-1.5">
+                                <label className="text-[10px] uppercase font-black tracking-widest text-zinc-600 ml-1">Folder / Category</label>
+                                <input
+                                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm focus:border-indigo-500/50 outline-none transition-all"
+                                    placeholder="Select or type new..."
+                                    list="folders"
+                                    value={saveForm.folder}
+                                    onChange={(e) => setSaveForm({ ...saveForm, folder: e.target.value })}
+                                />
+                                <datalist id="folders">
+                                    {explorer.map(f => (
+                                        <option key={f.id} value={f.name} />
+                                    ))}
+                                </datalist>
+                            </div>
+                        </div>
+
+                        <div className="flex gap-3 pt-2">
+                            <Button variant="secondary" className="flex-1 justify-center py-3" onClick={() => setIsUpdateModalOpen(false)}>Cancel</Button>
+                            <Button className="flex-1 justify-center py-3 bg-emerald-600 hover:bg-emerald-500 shadow-xl shadow-emerald-500/20" onClick={handleUpdate}>Update Query</Button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Add Query Modal */}
+            {isAddQueryModalOpen && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center animate-in fade-in duration-300 p-6">
+                    <div className="absolute inset-0 bg-zinc-950/40 backdrop-blur-sm" onClick={() => setIsAddQueryModalOpen(false)} />
+                    <div className="relative w-[420px] h-[55vh] flex flex-col bg-zinc-900 border border-zinc-800 rounded-2xl shadow-xl shadow-black/50 overflow-hidden animate-in zoom-in-75 duration-300 ease-out">
+                        {/* Schema Explorer */}
+                        <div className="w-full h-full flex flex-col bg-zinc-950">
+                            <div className="flex flex-col p-4 border-b border-zinc-800 gap-4 shrink-0">
+                                <h3 className="text-lg font-bold text-zinc-100 flex items-center gap-2">
+                                    <Plus size={18} className="text-indigo-400" /> Add Execution
+                                </h3>
+                                <div className="flex gap-1 bg-zinc-900 p-1 rounded-xl border border-zinc-800">
+                                    <button
+                                        onClick={() => setAddModalTab('query')}
+                                        className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${addModalTab === 'query' ? 'bg-indigo-500 text-zinc-100 shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}
+                                    >
+                                        Query
+                                    </button>
+                                    <button
+                                        onClick={() => setAddModalTab('mutation')}
+                                        className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${addModalTab === 'mutation' ? 'bg-violet-600 text-zinc-100 shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}
+                                    >
+                                        Mutation
+                                    </button>
+                                </div>
+                                <div className="relative">
+                                    <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+                                    <input
+                                        type="text"
+                                        placeholder="Search query"
+                                        value={addModalSearch}
+                                        onChange={(e) => setAddModalSearch(e.target.value)}
+                                        className="w-full bg-zinc-950 border border-zinc-800 rounded-lg pl-9 pr-3 py-2 text-xs focus:border-indigo-500/50 outline-none transition-all"
+                                    />
+                                </div>
+                            </div>
+                            <div className="flex-1 overflow-auto p-2 space-y-1 custom-scrollbar">
+                                {isSchemaLoading ? (
+                                    <div className="h-full flex items-center justify-center opacity-50">
+                                        <Loader2 size={24} className="animate-spin text-zinc-600" />
+                                    </div>
+                                ) : (
+                                    (addModalTab === 'query' ? schemaFields.queries : schemaFields.mutations)
+                                        .filter(f => f.name.toLowerCase().includes(addModalSearch.toLowerCase()))
+                                        .map(field => (
+                                            <button
+                                                key={field.name}
+                                                onClick={() => {
+                                                    const isMutation = addModalTab === 'mutation';
+                                                    const { queryCode, variablesCode } = generateQueryString(field.name, isMutation, schemaFields);
+                                                    setQueryCode(queryCode);
+                                                    setVariablesCode(variablesCode);
+                                                    setActiveQuery(null);
+                                                    setIsAddQueryModalOpen(false);
+                                                }}
+                                                className={`w-full text-left p-2 rounded-lg hover:bg-zinc-800 transition-colors group flex items-start gap-2 ${queryCode.includes(field.name) ? 'bg-zinc-800' : ''}`}
+                                            >
+                                                <FileText size={14} className={`shrink-0 mt-0.5 ${addModalTab === 'query' ? 'text-indigo-400/70' : 'text-violet-500/70'}`} />
+                                                <div className="min-w-0">
+                                                    <div className="text-xs font-mono text-zinc-300 truncate">{field.name}</div>
+                                                    {field.description && <div className="text-[10px] text-zinc-500 truncate" title={field.description}>{field.description}</div>}
+                                                </div>
+                                            </button>
+                                        ))
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -4293,16 +4728,16 @@ const NavItem = ({ icon: Icon, label, active, onClick, disabled, comingSoon }) =
         <button
             onClick={onClick}
             disabled={disabled}
-            className={`p-2.5 rounded-xl transition-all duration-300 ${disabled ? 'text-zinc-700/50 cursor-not-allowed' : active ? 'bg-blue-600/10 text-blue-400' : 'text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800'}`}
+            className={`p-2.5 rounded-xl transition-all duration-300 ${disabled ? 'text-zinc-700/50 cursor-not-allowed' : active ? 'bg-indigo-500/10 text-indigo-400' : 'text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800'}`}
         >
             <Icon size={20} />
         </button>
 
         {/* Tooltip */}
-        <div className="absolute left-14 px-2 py-1 rounded bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none shadow-xl">
+        <div className="absolute left-14 px-2 py-1 rounded bg-zinc-800 border border-zinc-800 text-xs text-zinc-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none shadow-xl">
             {label} {comingSoon && <span className="text-zinc-500 ml-1">(Coming Soon)</span>}
             {/* Arrow */}
-            <div className="absolute top-1/2 -left-1 -translate-y-1/2 w-2 h-2 bg-zinc-800 border-l border-b border-zinc-700 rotate-45" />
+            <div className="absolute top-1/2 -left-1 -translate-y-1/2 w-2 h-2 bg-zinc-800 border-l border-b border-zinc-800 rotate-45" />
         </div>
     </div>
 );
@@ -4322,8 +4757,8 @@ const App = () => {
         <div className="flex h-screen overflow-hidden text-zinc-200">
             {/* Sidebar */}
             <div className="w-16 flex flex-col items-center py-6 gap-6 border-r border-zinc-800 bg-background/80 backdrop-blur-xl z-20">
-                <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/20 shrink-0">
-                    <Layers className="text-white" size={20} strokeWidth={2.5} />
+                <div className="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center shadow-lg shadow-blue-500/20 shrink-0">
+                    <Layers className="text-zinc-100" size={20} strokeWidth={2.5} />
                 </div>
 
                 <nav className="flex flex-col gap-6">
@@ -4355,7 +4790,7 @@ const App = () => {
                         />
 
                         {showIntegrationSubmenu && (
-                            <div className="flex flex-col gap-2 p-1 bg-zinc-900/50 rounded-xl animate-in fade-in slide-in-from-top-2 duration-300">
+                            <div className="flex flex-col gap-2 p-1 bg-zinc-900 rounded-xl animate-in fade-in slide-in-from-top-2 duration-300">
                                 <NavItem
                                     icon={CreditCard}
                                     label="Stripe"
@@ -4386,7 +4821,7 @@ const App = () => {
                             </div>
                         )}
 
-                        <div className="my-2 h-px bg-zinc-800/50 w-full" />
+                        <div className="my-2 h-px bg-zinc-800 w-full" />
 
                         <NavItem
                             icon={Database}
@@ -4434,12 +4869,12 @@ const App = () => {
                         onClick={() => { }}
                     />
                     <div className="relative group flex items-center">
-                        <div className="w-10 h-10 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-xs font-bold cursor-pointer hover:bg-zinc-700 transition-colors shadow-lg">
+                        <div className="w-10 h-10 rounded-xl bg-zinc-800 border border-zinc-800 flex items-center justify-center text-xs font-bold cursor-pointer hover:bg-zinc-800 transition-colors shadow-lg">
                             MS
                         </div>
-                        <div className="absolute left-14 px-2 py-1 rounded bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none shadow-xl">
+                        <div className="absolute left-14 px-2 py-1 rounded bg-zinc-800 border border-zinc-800 text-xs text-zinc-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap z-50 pointer-events-none shadow-xl">
                             User Profile
-                            <div className="absolute top-1/2 -left-1 -translate-y-1/2 w-2 h-2 bg-zinc-800 border-l border-b border-zinc-700 rotate-45" />
+                            <div className="absolute top-1/2 -left-1 -translate-y-1/2 w-2 h-2 bg-zinc-800 border-l border-b border-zinc-800 rotate-45" />
                         </div>
                     </div>
                 </div>
