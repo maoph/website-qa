@@ -849,9 +849,9 @@ const StripePage = () => {
 // --- SendGrid Page Component ---
 
 const SendGridPage = () => {
-    const [formData, setFormData] = useState({ to: '', subject: '', content: '' });
+    const [formData, setFormData] = useState({ to: '', subject: '', content: '', userName: '', buttonName: '' });
     const [sendMode, setSendMode] = useState('without'); // 'with' or 'without'
-    const [selectedTemplate, setSelectedTemplate] = useState('d-d04f4e23eacf4563bc7acb3495094abe');
+    const [selectedTemplate, setSelectedTemplate] = useState('d-f308c17e1ebb41848891aa5d77af3717');
     const [isSending, setIsSending] = useState(false);
     const [sent, setSent] = useState(false);
     const [error, setError] = useState(null);
@@ -859,8 +859,8 @@ const SendGridPage = () => {
     const dbApiUrl = import.meta.env.VITE_DB_API_URL;
 
     const templates = [
-        { id: 'd-d04f4e23eacf4563bc7acb3495094abe', label: 'Option 1' },
-        { id: 'd-3131d8ebc6744b628e97ed59eb15c022', label: 'Option 2' }
+        { id: 'd-f308c17e1ebb41848891aa5d77af3717', label: 'Option 1' },
+        { id: 'd-e8c55ae0d1c146ceba2d82dc044ff7c9', label: 'Option 2' }
     ];
 
     const validateEmail = (email) => {
@@ -890,6 +890,10 @@ const SendGridPage = () => {
         } else {
             if (!selectedTemplate) {
                 setError("Please select a template.");
+                return;
+            }
+            if (!formData.userName || formData.userName.trim().length < 4 || !formData.buttonName || formData.buttonName.trim().length < 4) {
+                setError("User Name and Button Name are mandatory and must be at least 4 characters long.");
                 return;
             }
         }
@@ -933,7 +937,10 @@ const SendGridPage = () => {
                     email: ${JSON.stringify(formData.to)}, 
                     name: "Mauricio"
                   },
-                  subject: "email test",
+                  substitutions: {
+                    user_name: ${JSON.stringify(formData.userName)},
+                    button_name: ${JSON.stringify(formData.buttonName)}
+                  },
                   templateId: ${JSON.stringify(selectedTemplate)}
                 }
               ) {
@@ -958,7 +965,7 @@ const SendGridPage = () => {
                 const result = await res.json();
                 if (result.data?.[key]?.success) {
                     setSent(true);
-                    setFormData({ to: '', subject: '', content: '' });
+                    setFormData({ to: '', subject: '', content: '', userName: '', buttonName: '' });
                     setTimeout(() => setSent(false), 3000);
                 } else {
                     setError(result.errors?.[0]?.message || "Failed to send email. Check API logs.");
@@ -1082,6 +1089,35 @@ const SendGridPage = () => {
                                 </div>
                             )}
                         </div>
+
+                        {sendMode !== 'without' && (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                                <div className="space-y-2">
+                                    <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider ml-1">User Name</label>
+                                    <input
+                                        type="text"
+                                        required
+                                        minLength={4}
+                                        placeholder="e.g. Jhon Doe"
+                                        value={formData.userName}
+                                        onChange={(e) => setFormData({ ...formData, userName: e.target.value })}
+                                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-300 focus:border-indigo-500/50 outline-none transition-all"
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider ml-1">Button Name</label>
+                                    <input
+                                        type="text"
+                                        required
+                                        minLength={4}
+                                        placeholder="e.g. Archie"
+                                        value={formData.buttonName}
+                                        onChange={(e) => setFormData({ ...formData, buttonName: e.target.value })}
+                                        className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-300 focus:border-indigo-500/50 outline-none transition-all"
+                                    />
+                                </div>
+                            </div>
+                        )}
 
                         {sendMode === 'without' && (
                             <div className="space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-300">
